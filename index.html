@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاستعداد لرمضان</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5b2a86">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وحنون، دفتر محاسبة شخصي
+   IDEA: صفحة من دفتر أوراد، هلال يمتلئ بقدر الإنجاز
+   PICTURE: قائمة اليوم نفسها، وفوقها هلال/دائرة الدرجة
+   COLOUR and TYPE: خلفية لافندر فاتحة، بنفسجي غامق، وردي للإنجاز؛ Noto Kufi + IBM Plex Arabic
+   LAYOUT: عمود واحد للموبايل، تبويبان: اليوم / الشهر */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1f9,#17121b);--card:light-dark(#fffcfe,#221a28);--ink:light-dark(#2a1b33,#f1e8f5);--mute:light-dark(#7d6a86,#ab9bb5);--line:light-dark(#eadff0,#382c40);--teal:light-dark(#5b2a86,#c49be8);--gold:light-dark(#d9467e,#f07aa8);--off:light-dark(#efe5f4,#2b2232)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.k{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:16px max(4vw,14px) 60px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+.tabs{display:flex;gap:6px;background:var(--off);padding:5px;border-radius:14px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:none;min-height:44px;border-radius:10px;font-weight:600;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+.cd{font-size:14px;color:var(--mute);text-align:center;margin:0 0 10px}
+.cd b{color:var(--teal)}
+</style>
+<p class="cd" id="cd"></p>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tDay" aria-selected="true">اليوم</button>
+  <button role="tab" id="tMon" aria-selected="false">الشهر</button>
+  <button role="tab" id="tSab" aria-selected="false">السبحة</button>
+</div>
+
+<style>
+.hero{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:linear-gradient(135deg,#5b2a86,#8e3a8f 70%,#c4457e);color:#fff;border-radius:22px;padding:18px 18px 18px 14px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:#ffffff0d}
+.ring{width:104px;height:104px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 26px "Noto Kufi Arabic",sans-serif}
+.hero h1{margin:0;font-size:30px;line-height:1.1}
+.hero p{margin:4px 0 0;opacity:.85;font-size:14px}
+.nav{display:flex;gap:8px;margin-top:10px}
+.nav button{white-space:nowrap;border:1px solid #fff5;background:#ffffff14;color:#fff;border-radius:10px;min-height:40px;padding:0 12px;font-size:14px}
+.nav button:disabled{opacity:.35}
+.sec{margin-top:18px}
+.sec h2{font-size:16px;margin:0 0 6px;color:var(--teal);display:flex;justify-content:space-between}
+.sec h2 span{font:500 13px "IBM Plex Sans Arabic";color:var(--mute)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:stretch;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.t{display:flex;align-items:center;gap:12px;flex:1;border:0;background:none;text-align:start;min-height:52px;padding:8px 14px}
+.rd{flex:none;border:0;border-inline-start:1px solid var(--line);background:none;color:var(--teal);font-size:13px;font-weight:600;padding:0 14px;min-width:64px}
+.box{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;transition:.15s}
+.box svg{width:16px;height:16px;opacity:0}
+.t[aria-pressed=true] .box{background:var(--gold);border-color:var(--gold)}
+.t[aria-pressed=true] .box svg{opacity:1}
+.t[aria-pressed=true] .nm{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--gold)}
+.nm{flex:1}
+.pr{font-size:13px;color:var(--gold);font-weight:600;white-space:nowrap}
+.w{font-size:13px;color:var(--mute);white-space:nowrap}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:18px}
+</style>
+<section id="vDay">
+  <div class="hero">
+    <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff30" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#f9a8cb" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" style="transition:stroke-dashoffset .4s"/></svg><b id="pct">0%</b></div>
+    <div>
+      <h1 id="dName">اليوم</h1>
+      <p id="dDate"></p>
+      <p id="dScore"></p>
+      <div class="nav"><button id="prev">› اليوم اللي قبله</button><button id="next">اللي بعده ‹</button></div>
+    </div>
+  </div>
+  <div id="tasks"></div>
+  <p class="note" id="st">جاري التحميل…</p>
+</section>
+
+<style>
+.mh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mh h1{font-size:24px;margin:0}
+.mh button{border:1px solid var(--line);background:var(--card);border-radius:12px;width:44px;height:44px;font-size:20px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.sum b{display:block;font:700 22px "Noto Kufi Arabic",sans-serif;color:var(--teal)}
+.sum span{font-size:13px;color:var(--mute)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .h{font-size:12px;color:var(--mute);text-align:center;padding:4px 0}
+.cal button{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;line-height:1.1}
+.cal button i{font-style:normal;font-weight:600;font-size:15px}
+.cal button small{font-size:11px;opacity:.85}
+.cal button.today{outline:2px solid var(--teal);outline-offset:1px}
+.cal button:disabled{opacity:.35;cursor:default}
+.leg{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:12px}
+.leg span{display:flex;align-items:center;gap:4px}.leg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+</style>
+<section id="vMon" hidden>
+  <div class="mh"><button id="mPrev" aria-label="الشهر اللي فات">›</button><h1 id="mName"></h1><button id="mNext" aria-label="الشهر اللي بعده">‹</button></div>
+  <div class="sum"><div><b id="mAvg">0%</b><span>متوسط الشهر</span></div><div><b id="mDays">0</b><span>أيام اتسجلت</span></div><div><b id="mBest">—</b><span>أعلى يوم</span></div></div>
+  <div class="cal" id="cal"></div>
+  <div class="leg"><span><i style="background:var(--off)"></i>مفيش</span><span><i style="background:#f6d3e3"></i>أقل من 50%</span><span><i style="background:#c08ae0"></i>50–80%</span><span><i style="background:#5b2a86"></i>80% وأكتر</span></div>
+</section>
+
+<style>
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.bead{display:block;margin:18px auto 10px;width:min(260px,72vw);aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#8a4fbf,#5b2a86 60%,#3a1559);color:#fff;box-shadow:0 10px 30px #5b2a8640,inset 0 -8px 20px #0003;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .08s}
+.bead:active{transform:scale(.97)}
+.bead b{display:block;font:700 clamp(48px,16vw,72px)/1 "Noto Kufi Arabic",sans-serif}
+.bead span{display:block;margin-top:8px;font-size:15px;opacity:.85}
+.bead.full{background:radial-gradient(circle at 35% 30%,#f7a3c4,#d9467e 60%,#9c2456)}
+.dz{text-align:center;font:600 20px/1.6 "Noto Kufi Arabic",sans-serif;margin:6px 0 0}
+.sr{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.sr button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:0 14px;font-size:14px}
+.sr button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:600}
+.tot{margin-top:18px}
+.tot h2{font-size:16px;color:var(--teal);margin:0 0 6px}
+.tot .list div{display:flex;justify-content:space-between;padding:12px 14px;border-top:1px solid var(--line)}
+.tot .list div:first-child{border-top:0}
+</style>
+<section id="vSab" hidden>
+  <div class="chips" id="zList"></div>
+  <p class="dz" id="zText"></p>
+  <button class="bead" id="bead"><b id="zN">٠</b><span id="zT"></span></button>
+  <div class="sr"><span style="align-self:center;font-size:14px;color:var(--mute)">الهدف:</span><span id="goals"></span><button id="zReset">ابدأ من الأول</button></div>
+  <div class="tot"><h2>ورد النهارده</h2><div class="list" id="zTot"></div></div>
+</section>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.ov[hidden]{display:none}
+.sh{background:var(--bg);width:100%;max-width:620px;max-height:92vh;border-radius:22px 22px 0 0;display:flex;flex-direction:column}
+.shh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.shh h2{margin:0;font-size:19px;color:var(--teal)}
+.shh button{border:0;background:var(--off);border-radius:12px;width:44px;height:44px;font-size:20px}
+.shb{overflow-y:auto;padding:12px 14px 4px;display:grid;gap:10px}
+.zk{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;text-align:start;display:block;width:100%;transition:opacity .2s}
+.zk p{margin:0;font-size:18px;line-height:2}
+.zk small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.zk .c{display:inline-block;margin-top:10px;background:var(--off);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--teal)}
+.zk.done{opacity:.5}.zk.done .c{background:var(--gold);color:#fff}
+.shf{padding:12px 14px 18px;border-top:1px solid var(--line)}
+.shf button{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--teal);color:#fff;font-weight:600;font-size:16px}
+.src{font-size:12px;color:var(--mute);text-align:center;margin:4px 0 8px}
+</style>
+<div class="ov" id="ov" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="shh"><h2 id="shT"></h2><button id="shX" aria-label="قفل">×</button></div>
+  <div class="shb" id="shB"></div>
+  <div class="shf"><button id="shOk">خلصتها كلها، علّمي عليها</button></div>
+</div></div>
+
+<script>
+{
+const SEC=[["الفجر",[["a1","أذكار الاستيقاظ",2],["a2","السنة القبلية",2],["a3","صلاة الفجر",2],["a4","أذكار بعد الصلاة",2],["a5","أذكار الصباح",2],["a6","الضحى ٤ ركعات",2]]],
+["الظهر",[["b1","السنة القبلية ٤ ركعات",2,"nofri"],["b2","صلاة الظهر",2],["b3","أذكار بعد الصلاة",2],["b4","السنة البعدية",2]]],
+["العصر",[["c1","صلاة العصر",2],["c2","أذكار بعد الصلاة",2],["c3","أذكار المساء",2]]],
+["المغرب",[["d1","صلاة المغرب",2],["d2","أذكار بعد الصلاة",2],["d3","السنة البعدية",2]]],
+["العشاء",[["e1","صلاة العشاء",2],["e2","أذكار بعد الصلاة",2],["e3","السنة البعدية",2]]],
+["قيام الليل والوتر",[["f1","ركعتان قيام ليل",4],["f2","الورد (ربعين)",4],["f3","الوتر",1]]],
+["القرآن والصيام",[["g1","حفظ نصف صفحة",2],["g2","قراءة ستة أرباع",2],["g3","الصيام",5,"monthu"]]],
+["أذكار متنوعة",[["h1","الخلاء",2],["h2","لبس الثوب وخلعه",2],["h3","الوضوء",2],["h4","دخول المنزل والخروج",2],["h5","الأكل والشرب",2],["h6","الركوب",2],["h7","قبل النوم",2]]],
+["ورد الذكر",[["j1","لا حول ولا قوة إلا بالله · ١٠٠ مرة",2],["j2","ربِّ إني لما أنزلتَ إليَّ من خيرٍ فقير · ١٠٠ مرة",2]]],
+["أعمال الجمعة",[["i1","معاهدة سنن الفطرة",1,"fri"],["i2","غسل الجمعة",1,"fri"],["i3","الطيب",1,"fri"],["i4","السواك",1,"fri"],["i5","سورة الكهف",1,"fri"],["i6","الصلاة على النبي ﷺ ١٠٠ مرة",1,"fri"]]]];
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const ok=(t,wd)=>!t[3]||(t[3]=="fri"?wd==5:t[3]=="nofri"?wd!=5:wd==1||wd==4);
+const p2=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const fromKey=k=>{const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c)};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const ar=n=>n.toLocaleString("ar-EG");
+const fmtD=new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long"});
+const fmtH=new Intl.DateTimeFormat("ar-EG-u-ca-islamic-umalqura",{day:"numeric",month:"long"});
+const fmtM=new Intl.DateTimeFormat("ar-EG",{month:"long",year:"numeric"});
+const tasksOf=wd=>SEC.map(([n,l])=>[n,l.filter(t=>ok(t,wd))]).filter(s=>s[1].length);
+const maxOf=wd=>tasksOf(wd).reduce((s,[,l])=>s+l.reduce((a,t)=>a+t[2],0),0);
+const W={};SEC.forEach(([,l])=>l.forEach(t=>W[t[0]]=t));
+
+// ===== نصوص الأذكار (من حصن المسلم) =====
+const KURSI="﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾";
+const BAQ="﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ وَقَالُوا سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ • لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ﴾";
+const IKH="﴿قُلْ هُوَ اللَّهُ أَحَدٌ • اللَّهُ الصَّمَدُ • لَمْ يَلِدْ وَلَمْ يُولَدْ • وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ﴾";
+const FLQ="﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ • مِن شَرِّ مَا خَلَقَ • وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ • وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ • وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾";
+const NAS="﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ • مَلِكِ النَّاسِ • إِلَٰهِ النَّاسِ • مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ • الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ • مِنَ الْجِنَّةِ وَالنَّاسِ﴾";
+const ME=(m)=>{const a=m?"أصبحنا وأصبح":"أمسينا وأمسى",t=m?"هذا اليوم":"هذه الليلة",t2=m?"بعده":"بعدها";return [
+ ["آية الكرسي: "+KURSI,1],...(m?[]:[[BAQ,1,"آخر آيتين من سورة البقرة"]]),["سورة الإخلاص: "+IKH,3],["سورة الفلق: "+FLQ,3],["سورة الناس: "+NAS,3],
+ [a+" الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في "+t+" وخير ما "+t2+"، وأعوذ بك من شر ما في "+t+" وشر ما "+t2+"، ربِّ أعوذ بك من الكسل وسوء الكِبَر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر.",1],
+ [m?"اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.":"اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.",1],
+ ["اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليَّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.",1,"سيد الاستغفار"],
+ ["اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت.",3],
+ ["اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت.",3],
+ ["اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي، وآمن روعاتي، اللهم احفظني من بين يديَّ، ومن خلفي، وعن يميني، وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أُغتال من تحتي.",1],
+ ["يا حيُّ يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين.",1],
+ ["بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء، وهو السميع العليم.",3],
+ ["رضيت بالله ربًّا، وبالإسلام دينًا، وبمحمد ﷺ نبيًّا.",3],
+ ["حسبي الله لا إله إلا هو، عليه توكلت، وهو رب العرش العظيم.",7],
+ m?["سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.",3]:["أعوذ بكلمات الله التامات من شر ما خلق.",3],
+ ["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.",10],
+ ["سبحان الله وبحمده.",100],["أستغفر الله وأتوب إليه.",100],["اللهم صلِّ وسلم على نبينا محمد.",10]]};
+const AZ={
+ wake:["أذكار الاستيقاظ",[["الحمد لله الذي أحيانا بعد ما أماتنا، وإليه النشور.",1],["الحمد لله الذي عافاني في جسدي، وردَّ عليَّ روحي، وأذن لي بذكره.",1]]],
+ after:["أذكار بعد الصلاة",[["أستغفر الله.",3],["اللهم أنت السلام، ومنك السلام، تباركت يا ذا الجلال والإكرام.",1],["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجَدِّ منك الجَدُّ.",1],["سبحان الله.",33],["الحمد لله.",33],["الله أكبر.",33],["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.",1,"تمام المئة"],["آية الكرسي: "+KURSI,1],["الإخلاص والفلق والناس",1,"وتُقرأ ٣ مرات بعد الفجر والمغرب"],["اللهم أعنِّي على ذكرك وشكرك وحسن عبادتك.",1]]],
+ morning:["أذكار الصباح",ME(1)],evening:["أذكار المساء",ME(0)],
+ khala:["أذكار الخلاء",[["(بسم الله) اللهم إني أعوذ بك من الخُبُث والخبائث.",1,"عند الدخول"],["غفرانك.",1,"عند الخروج"]]],
+ cloth:["لبس الثوب وخلعه",[["الحمد لله الذي كساني هذا (الثوب) ورزقنيه من غير حولٍ مني ولا قوة.",1,"عند اللبس"],["بسم الله.",1,"عند الخلع"]]],
+ wudu:["أذكار الوضوء",[["بسم الله.",1,"قبل الوضوء"],["أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله.",1,"بعد الوضوء"],["اللهم اجعلني من التوابين، واجعلني من المتطهرين.",1,"بعد الوضوء"]]],
+ home:["دخول المنزل والخروج",[["بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله.",1,"عند الخروج"],["اللهم إني أعوذ بك أن أَضِلَّ أو أُضَلَّ، أو أَزِلَّ أو أُزَلَّ، أو أَظلِمَ أو أُظلَمَ، أو أَجهَلَ أو يُجهَلَ عليَّ.",1,"عند الخروج"],["بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا.",1,"عند الدخول، ثم السلام على أهل البيت"]]],
+ eat:["الأكل والشرب",[["بسم الله.",1,"قبل الأكل"],["بسم الله في أوله وآخره.",1,"لو نسيت في الأول"],["الحمد لله الذي أطعمني هذا ورزقنيه من غير حولٍ مني ولا قوة.",1,"بعد الأكل"]]],
+ ride:["دعاء الركوب",[["بسم الله، الحمد لله، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ • وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ﴾، الحمد لله، الحمد لله، الحمد لله، الله أكبر، الله أكبر، الله أكبر، سبحانك اللهم إني ظلمت نفسي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.",1]]],
+ sleep:["أذكار قبل النوم",[["الإخلاص والفلق والناس",3,"تجمعي كفيكِ وتنفثي فيهما وتقرئي، ثم تمسحي بهما ما استطعتِ من جسدك"],["آية الكرسي: "+KURSI,1],[BAQ,1,"آخر آيتين من سورة البقرة"],["باسمك ربي وضعت جنبي، وبك أرفعه، إن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين.",1],["اللهم قني عذابك يوم تبعث عبادك.",3],["باسمك اللهم أموت وأحيا.",1],["سبحان الله.",33],["الحمد لله.",33],["الله أكبر.",34]]]};
+const TZ={a1:"wake",a4:"after",b3:"after",c2:"after",d2:"after",e2:"after",a5:"morning",c3:"evening",h1:"khala",h2:"cloth",h3:"wudu",h4:"home",h5:"eat",h6:"ride",h7:"sleep"};
+const SB=["سبحان الله وبحمده","أستغفر الله وأتوب إليه","لا إله إلا الله","اللهم صلِّ وسلم على نبينا محمد","لا حول ولا قوة إلا بالله","سبحان الله","الحمد لله","الله أكبر","ربِّ إني لما أنزلتَ إليَّ من خيرٍ فقير"];
+const ORD=[4,8,0,1,2,3,5,6,7];
+const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const SBT={j1:4,j2:8};
+const frac=(k,id)=>{if((data[k]||[]).includes(id))return 1;if(SBT[id]!=null)return Math.min(((cnt[k]||{})[SBT[id]])||0,100)/100;const p=(prog[k]||{})[id];if(!p||!TZ[id])return 0;const l=AZ[TZ[id]][1];return l.reduce((a,x,i)=>a+Math.min(p[i]||0,x[1])/x[1],0)/l.length};
+const scoreOf=(k)=>{const wd=fromKey(k).getDay();return Math.round(tasksOf(wd).reduce((s,[,l])=>s+l.reduce((a,t)=>a+t[2]*frac(k,t[0]),0),0)*10)/10};
+const hasAny=k=>(data[k]||[]).length>0||Object.values(prog[k]||{}).some(p=>p.some(n=>n>0))||Object.values(SBT).some(i=>((cnt[k]||{})[i]||0)>0);
+
+let data={},cur=today(),mon=new Date(cur.getFullYear(),cur.getMonth(),1),db=null,col=null;
+const LS="ramadan-prep-v1";
+let prog={};try{data=JSON.parse(localStorage.getItem(LS)||"{}")||{};prog=JSON.parse(localStorage.getItem("ramadan-prep-p1")||"{}")||{}}catch(e){}
+const $=id=>document.getElementById(id);
+
+// countdown to Ramadan
+{const hp=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{month:"numeric",day:"numeric"});
+ try{let d=today();for(let i=0;i<400;i++){const m=+hp.formatToParts(d).find(x=>x.type=="month").value;
+  if(m==9){if(i==0)$("cd").textContent="رمضان كريم، تقبّل الله منا ومنكم";else $("cd").innerHTML="باقي <b>"+ar(i)+"</b> يوم على رمضان";break}
+  d.setDate(d.getDate()+1)}}catch(e){}}
+
+function renderDay(){
+  const k=key(cur),wd=cur.getDay(),done=new Set(data[k]||[]),isT=k==key(today());
+  $("dName").textContent=isT?"النهارده، "+DAYS[wd]:DAYS[wd];
+  $("dDate").textContent=fmtD.format(cur)+" · "+fmtH.format(cur);
+  $("next").disabled=isT;
+  $("tasks").innerHTML=tasksOf(wd).map(([n,l])=>{const got=l.filter(t=>frac(k,t[0])==1).length;
+    return `<div class="sec"><h2>${n}<span>${ar(got)} من ${ar(l.length)}</span></h2><div class="list">${l.map(t=>`<div class="row">${(f=>`<button class="t" data-id="${t[0]}" aria-pressed="${f==1?"true":f>0?"mixed":"false"}"><span class="box"${f>0&&f<1?` style="background:linear-gradient(to top,var(--gold) ${Math.round(f*100)}%,transparent 0)"`:""}><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm">${t[1]}</span>${f>0&&f<1?`<span class="pr">${ar(Math.round(f*100))}%</span>`:""}</button>`)(frac(k,t[0]))}${TZ[t[0]]?`<button class="rd" data-z="${t[0]}">الأذكار</button>`:SBT[t[0]]!=null?`<button class="rd" data-s="${SBT[t[0]]}">السبحة</button>`:""}</div>`).join("")}</div></div>`}).join("");
+  updScore();
+}
+function updScore(){const k=key(cur),s=scoreOf(k),m=maxOf(cur.getDay()),p=m?Math.round(s/m*100):0;
+  $("pct").textContent=ar(p)+"%";$("arc").style.strokeDashoffset=276.5*(1-p/100);$("dScore").textContent=ar(s)+" من "+ar(m)+" نقطة";}
+
+function color(p){return p==null?"":p>=80?"background:#5b2a86;color:#fff;border-color:#5b2a86":p>=50?"background:#c08ae0;color:#2a1036;border-color:#c08ae0":"background:#f6d3e3;color:#4a1a30;border-color:#f6d3e3"}
+function renderMon(){
+  const y=mon.getFullYear(),m=mon.getMonth(),n=new Date(y,m+1,0).getDate(),first=new Date(y,m,1).getDay(),t=today();
+  $("mName").textContent=fmtM.format(mon);
+  $("mNext").disabled=y==t.getFullYear()&&m==t.getMonth();
+  let h=["ح","ن","ث","ر","خ","ج","س"].map(x=>`<div class="h">${x}</div>`).join("")+"<div></div>".repeat(first),sum=0,cnt=0,best=null;
+  for(let d=1;d<=n;d++){const dt=new Date(y,m,d),k=key(dt),fut=dt>t,has=hasAny(k);
+    const p=has?Math.round(scoreOf(k)/maxOf(dt.getDay())*100):null;
+    if(has){sum+=p;cnt++;if(best==null||p>best[0])best=[p,d]}
+    h+=`<button data-k="${k}" ${fut?"disabled":""} class="${k==key(t)?"today":""}" style="${color(p)}"><i>${ar(d)}</i>${p!=null?`<small>${ar(p)}%</small>`:""}</button>`}
+  $("cal").innerHTML=h;
+  $("mAvg").textContent=cnt?ar(Math.round(sum/cnt))+"%":"—";$("mDays").textContent=ar(cnt);
+  $("mBest").textContent=best?ar(best[1]):"—";
+}
+function show(v){for(const[n,id]of[["day","Day"],["mon","Mon"],["sab","Sab"]]){$("v"+id).hidden=v!=n;$("t"+id).setAttribute("aria-selected",v==n)}
+  v=="day"?renderDay():v=="mon"?renderMon():renderSab()}
+
+const LS2="ramadan-prep-c1";let cnt={};try{cnt=JSON.parse(localStorage.getItem(LS2)||"{}")||{}}catch(e){}
+let pend={};
+function save(k){try{localStorage.setItem(LS,JSON.stringify(data));localStorage.setItem(LS2,JSON.stringify(cnt));localStorage.setItem("ramadan-prep-p1",JSON.stringify(prog))}catch(e){}sync(k)}
+function sync(){}
+
+function setTick(id,on){const k=key(cur),s=new Set(data[k]||[]);on?s.add(id):s.delete(id);data[k]=[...s];
+  if(!on&&prog[k]){prog[k]=Object.assign({},prog[k]);delete prog[k][id]}
+  renderDay();const b=$("tasks").querySelector(`.t[data-id="${id}"]`);if(b)b.focus({preventScroll:true});save(k)}
+$("tasks").addEventListener("click",e=>{const r=e.target.closest(".rd");if(r){if(r.dataset.s){zi=+r.dataset.s;goal=100;keepSab();show("sab");scrollTo(0,0)}else openZ(r.dataset.z);return}
+  const b=e.target.closest(".t");if(!b)return;setTick(b.dataset.id,b.getAttribute("aria-pressed")!="true")});
+
+// ===== شاشة الأذكار =====
+let zTask=null,zLeft=[],zK=null;
+function openZ(id){zTask=id;zK=key(cur);const[t,l]=AZ[TZ[id]],p=(prog[zK]||{})[id]||[];$("shT").textContent=t;zLeft=l.map((x,i)=>x[1]-Math.min(p[i]||0,x[1]));
+  const lbl=(i)=>{const n=l[i][1];return zLeft[i]==0?"✓ تمّ":n>1?"باقي "+ar(zLeft[i])+" من "+ar(n):"مرة واحدة"};
+  $("shB").innerHTML=l.map((x,i)=>`<button class="zk${zLeft[i]==0?" done":""}" data-i="${i}"><p>${esc(x[0])}</p>${x[2]?`<small>${esc(x[2])}</small>`:""}<span class="c">${lbl(i)}</span></button>`).join("")+`<p class="src">من حصن المسلم · دوسي على الذكر كل ما تقوليه · لو قفلتي قبل ما تخلصي، اللي عملتيه بيتحسب</p>`;
+  $("ov").hidden=false;$("shB").scrollTop=0;const f=$("shB").querySelector(".zk:not(.done)");if(f&&f!==$("shB").firstElementChild)f.scrollIntoView({block:"center"});$("shX").focus()}
+function closeZ(){$("ov").hidden=true;
+  if(zK&&zLeft.every(n=>n==0)){const s=new Set(data[zK]||[]);s.add(zTask);data[zK]=[...s];save(zK)}
+  renderDay();const b=$("tasks").querySelector(`.rd[data-z="${zTask}"]`);if(b)b.focus({preventScroll:true})}
+$("shB").addEventListener("click",e=>{const c=e.target.closest(".zk");if(!c)return;const i=+c.dataset.i,l=AZ[TZ[zTask]][1],tot=l[i][1];
+  if(zLeft[i]>0)zLeft[i]--;else return;
+  prog[zK]=Object.assign({},prog[zK]);prog[zK][zTask]=l.map((x,j)=>x[1]-zLeft[j]);save(zK);
+  const sp=c.querySelector(".c");
+  if(zLeft[i]==0){c.classList.add("done");sp.textContent="✓ تمّ";try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}
+    const nx=c.nextElementSibling;if(nx&&nx.classList.contains("zk"))nx.scrollIntoView({behavior:"smooth",block:"center"})}
+  else sp.textContent="باقي "+ar(zLeft[i])+" من "+ar(tot)});
+$("shX").onclick=closeZ;$("ov").addEventListener("click",e=>{if(e.target==$("ov"))closeZ()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("ov").hidden)closeZ()});
+$("shOk").onclick=()=>{const s=new Set(data[zK]||[]);s.add(zTask);data[zK]=[...s];save(zK);closeZ()};
+
+// ===== السبحة =====
+let zi=4,goal=100;try{const g=JSON.parse(localStorage.getItem("ramadan-sabha")||"{}");zi=g.i|0;goal=g.g||100}catch(e){}
+const GOALS=[33,100,1000];
+function renderSab(){const k=key(today()),c=cnt[k]||{},n=c[zi]||0;
+  $("zList").innerHTML=ORD.map(i=>`<button data-i="${i}" aria-pressed="${i==zi}">${SB[i]}</button>`).join("");
+  $("goals").innerHTML=GOALS.map(g=>`<button data-g="${g}" aria-pressed="${g==goal}">${ar(g)}</button>`).join(" ");
+  $("zText").textContent=SB[zi];updBead();
+  renderTot()}
+function renderTot(){const c=cnt[key(today())]||{};const rows=ORD.map(i=>[SB[i],c[i]||0]).filter(r=>r[1]>0);
+  $("zTot").innerHTML=rows.length?rows.map(r=>`<div><span>${r[0]}</span><b>${ar(r[1])}</b></div>`).join(""):`<div><span style="color:var(--mute)">لسه ما بدأتيش النهارده</span></div>`}
+function updBead(){const c=cnt[key(today())]||{},n=c[zi]||0,inGoal=n%goal==0&&n>0?goal:n%goal;
+  $("zN").textContent=ar(inGoal);$("zT").textContent="من "+ar(goal)+(n>=goal?" · المجموع "+ar(n):"");$("bead").classList.toggle("full",n>0&&n%goal==0)}
+function keepSab(){try{localStorage.setItem("ramadan-sabha",JSON.stringify({i:zi,g:goal}))}catch(e){}}
+$("bead").onclick=()=>{const k=key(today());cnt[k]=Object.assign({},cnt[k]);cnt[k][zi]=(cnt[k][zi]||0)+1;
+  const n=cnt[k][zi];try{navigator.vibrate&&navigator.vibrate(n%goal==0?[60,40,60]:8)}catch(e){}
+  updBead();renderTot();save(k)};
+$("zList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;zi=+b.dataset.i;keepSab();renderSab()});
+$("goals").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;goal=+b.dataset.g;keepSab();renderSab()});
+$("zReset").onclick=()=>{const k=key(today());if(!(cnt[k]||{})[zi])return;cnt[k]=Object.assign({},cnt[k]);cnt[k][zi]=0;renderSab();save(k)};
+$("tSab").onclick=()=>show("sab");
+
+$("prev").onclick=()=>{cur.setDate(cur.getDate()-1);renderDay()};
+$("next").onclick=()=>{if(key(cur)!=key(today())){cur.setDate(cur.getDate()+1);renderDay()}};
+$("tDay").onclick=()=>show("day");$("tMon").onclick=()=>show("mon");
+$("mPrev").onclick=()=>{mon.setMonth(mon.getMonth()-1);renderMon()};
+$("mNext").onclick=()=>{mon.setMonth(mon.getMonth()+1);renderMon()};
+$("cal").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b||b.disabled)return;cur=fromKey(b.dataset.k);show("day")});
+
+renderDay();
+$("st").textContent="العلامات بتتحفظ على الجهاز ده، وبتشتغل من غير نت";
+
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
