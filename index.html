@@ -18,22 +18,27 @@
    PICTURE: قائمة اليوم نفسها، وفوقها هلال/دائرة الدرجة
    COLOUR and TYPE: خلفية لافندر فاتحة، بنفسجي غامق، وردي للإنجاز؛ Noto Kufi + IBM Plex Arabic
    LAYOUT: عمود واحد للموبايل، تبويبان: اليوم / الشهر */
-:root{color-scheme:light dark;--bg:light-dark(#f7f1f9,#17121b);--card:light-dark(#fffcfe,#221a28);--ink:light-dark(#2a1b33,#f1e8f5);--mute:light-dark(#7d6a86,#ab9bb5);--line:light-dark(#eadff0,#382c40);--teal:light-dark(#5b2a86,#c49be8);--gold:light-dark(#d9467e,#f07aa8);--off:light-dark(#efe5f4,#2b2232)}
+:root{color-scheme:light dark;--bg:#f7f1f9;--card:#fffcfe;--ink:#2a1b33;--mute:#7d6a86;--line:#eadff0;--teal:#5b2a86;--gold:#d9467e;--off:#efe5f4;--pbg:#fbeaf0;--ptx:#993556;--rsb:#f6effb;--rsd:#c08ae0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17121b;--card:#221a28;--ink:#f1e8f5;--mute:#ab9bb5;--line:#382c40;--teal:#c49be8;--gold:#f07aa8;--off:#2b2232;--pbg:#3a1d2b;--ptx:#f4b3cc;--rsb:#2b2232;--rsd:#5b2a86}}
+:root[data-theme=dark]{--bg:#17121b;--card:#221a28;--ink:#f1e8f5;--mute:#ab9bb5;--line:#382c40;--teal:#c49be8;--gold:#f07aa8;--off:#2b2232;--pbg:#3a1d2b;--ptx:#f4b3cc;--rsb:#2b2232;--rsd:#5b2a86}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 h1,h2,.k{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif}
-.wrap{max-width:620px;margin:0 auto;padding:16px max(4vw,14px) 60px}
+.wrap{max-width:620px;margin:0 auto;padding:16px 14px 60px;padding:16px max(4vw,14px) 60px}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 *{-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nogap .tabs>*+*,.nogap .nav>*+*,.nogap .rh>*+*,.nogap .rf>*+*,.nogap .mh>*+*,.nogap .chips>*+*,.nogap .sr>*+*{margin-right:7px}
+.nogap .leg>*+*{margin-right:10px}.nogap .leg span>*+*{margin-right:4px}.nogap .t>*+*,.nogap .zr>*+*{margin-right:12px}.nogap .tabs button svg{margin-bottom:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<script>try{var gd=document.createElement("div");gd.style.cssText="display:flex;flex-direction:column;gap:1px;position:absolute";gd.innerHTML="<div></div><div></div>";document.body.appendChild(gd);if(gd.scrollHeight!==1)document.documentElement.className+=" nogap";document.body.removeChild(gd)}catch(e){}</script>
 <div class="wrap">
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:6px;background:var(--card);border-top:1px solid var(--line);padding:6px max(3vw,10px) calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0000000f}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:6px;background:var(--card);border-top:1px solid var(--line);padding:6px 10px;padding:6px max(3vw,10px) calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0000000f}
 .tabs button{flex:1;max-width:200px;border:0;background:none;min-height:56px;border-radius:14px;font-weight:600;font-size:14px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-selected=true]{background:var(--off);color:var(--teal)}
@@ -50,10 +55,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 <style>
 .hero{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:linear-gradient(135deg,#5b2a86,#8e3a8f 70%,#c4457e);color:#fff;border-radius:22px;padding:18px 18px 18px 14px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:#ffffff0d}
+.hero::after{content:"";position:absolute;top:auto;right:-40px;bottom:-60px;left:auto;width:180px;height:180px;border-radius:50%;background:#ffffff0d}
 .ring{width:104px;height:104px;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 26px "Noto Kufi Arabic",sans-serif}
+.ring b{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font:700 26px "Noto Kufi Arabic",sans-serif}
 .hero h1{margin:0;font-size:30px;line-height:1.1}
 .hero p{margin:4px 0 0;opacity:.85;font-size:14px}
 .nav{display:flex;gap:8px;margin-top:10px}
@@ -73,22 +78,63 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .t[aria-pressed=true] .box svg{opacity:1}
 .t[aria-pressed=true] .nm{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--gold)}
 .nm{flex:1}
-.rov{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
+.rov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
 .rov[hidden]{display:none}
-.rh{display:flex;align-items:center;gap:8px;padding:10px max(3vw,12px) 4px}
+.rh{display:flex;align-items:center;gap:8px;padding:10px 12px 4px;padding:10px max(3vw,12px) 4px}
 .rh .rt{flex:1;min-width:0}
 .rh .rt b{display:block;color:var(--teal);font:700 16px "Noto Kufi Arabic",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rh .rt span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rh button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;height:44px;font-size:16px;font-weight:700;color:var(--teal)}
-.rpg{flex:1;min-height:0;margin:6px max(3vw,12px) 0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow-y:auto;padding:16px 16px 10px;-webkit-overflow-scrolling:touch}
+.rpg{flex:1;min-height:0;margin:6px 12px 0;margin:6px max(3vw,12px) 0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow-y:auto;padding:16px 16px 10px;-webkit-overflow-scrolling:touch}
 .rtx{font-family:qhafs,serif;font-size:var(--qfs,22px);line-height:2.05;text-align:justify;text-align-last:center;color:var(--ink)}
-.rsh{font-family:qhafs,serif;text-align:center;font-size:calc(var(--qfs,22px)*.9);color:var(--teal);border:1.5px solid light-dark(#c08ae0,#5b2a86);border-radius:12px;margin:4px 6px 6px;padding:2px;background:light-dark(#f6effb,#2b2232)}
+.rsh{font-family:qhafs,serif;text-align:center;font-size:calc(var(--qfs,22px)*.9);color:var(--teal);border:1.5px solid var(--rsd);border-radius:12px;margin:4px 6px 6px;padding:2px;background:var(--rsb)}
 .rbs{text-align:center;margin-bottom:4px}
 .rpn{text-align:center;font-size:13px;color:var(--mute);margin-top:6px;font-family:inherit}
-.rf{display:flex;gap:8px;padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom))}
+.rf{display:flex;gap:8px;padding:10px 12px;padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom))}
 .rf button{flex:1;min-height:52px;border-radius:14px;font-size:15px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--teal)}
-.rf .rn{flex:1.5;background:var(--teal);border-color:var(--teal);color:#fff}
+.rf .rn{flex:1.5;background:var(--teal);border-color:var(--teal);color:var(--card)}
 .rload{margin:auto;text-align:center;color:var(--mute)}
+.hsec{font:700 15px "Noto Kufi Arabic",sans-serif;color:var(--teal);margin:2px 0 6px;text-align:center}
+.hrev{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+.hrev .rtx{opacity:.75;font-size:calc(var(--qfs,22px)*.85)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hs{min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-family:qhafs,"IBM Plex Sans Arabic",sans-serif;font-size:18px;color:var(--ink);padding:4px 8px}
+.hs small{display:block;font:500 11px "IBM Plex Sans Arabic",sans-serif;color:var(--mute)}
+.hs[aria-pressed=true]{border-color:var(--teal);background:var(--off)}
+.hfind{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px "IBM Plex Sans Arabic",sans-serif;padding:0 12px;margin-bottom:10px}
+.rdel{font-size:18px!important;color:var(--mute)!important;min-width:52px}
+.addt{margin-top:14px;text-align:center}
+#aForm{display:flex;gap:8px;margin-top:6px}#aForm[hidden]{display:none}
+#aForm input,.note2 textarea{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px "IBM Plex Sans Arabic",sans-serif;padding:8px 12px}
+#aForm button{min-height:46px;border:0;border-radius:12px;background:var(--teal);color:var(--card);font-weight:600;padding:0 18px}
+.nogap #aForm>*+*{margin-right:8px}
+.note2{margin-top:18px}.note2 h2{font-size:16px;color:var(--teal);margin:0 0 6px}
+.note2 textarea{width:100%;resize:vertical;line-height:1.7}
+.streak{margin:6px 0 0;font-weight:700;font-size:14px;opacity:1}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px;font-size:14px}
+.wk h2{font-size:15px;color:var(--teal);margin:0 0 6px}.wk p{margin:4px 0}.wk b{color:var(--teal)}
+.bk{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.bk h2{font-size:16px;color:var(--teal);margin:0 0 4px}
+.bkb{display:flex;gap:8px;margin-top:10px}.nogap .bkb>*+*{margin-right:8px}
+.bkb button,.bkl{flex:1;min-height:46px;border-radius:12px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bkb button{border:0;background:var(--teal);color:var(--card)}.bkl{border:1px solid var(--line);background:var(--bg);color:var(--teal)}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px;text-align:center}
+.pch{display:flex;align-items:center;justify-content:space-between;color:var(--teal);font-size:15px}.pch .qlink{min-height:36px;font-size:13px}
+.pgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.pi{background:var(--bg);border-radius:12px;padding:6px 4px}.pi span{display:block;font-size:12px;color:var(--mute)}.pi b{font-size:14px;white-space:nowrap}
+.pi.on{background:var(--teal);color:var(--card)}.pi.on span{color:var(--card);opacity:.85}.pi.psr{opacity:.7}
+#pSel{width:100%;min-height:46px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px "IBM Plex Sans Arabic",sans-serif;padding:0 10px}
+.sec h2 .hn{font-style:normal}
+.sec h2 .pt{font:500 13px "IBM Plex Sans Arabic",sans-serif;color:var(--mute)}
+.qmore{display:block;width:100%;max-width:320px;margin:12px auto 0;min-height:48px;border:1px solid var(--teal);background:var(--card);color:var(--teal);border-radius:14px;font-weight:700;font-size:15px}
+.toth{display:flex;align-items:center;justify-content:space-between}.toth .qlink{min-height:36px;font-size:13px}
+.zer{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 14px;border-top:1px solid var(--line)}.zer:first-child{border-top:0}
+.zer span{flex:1;min-width:0}.nogap .zer>*+*{margin-right:6px}
+.zmv{flex:none;width:40px;height:40px;border:1px solid var(--line);background:var(--bg);border-radius:10px;color:var(--teal);font-size:14px}
+.zmv:disabled{opacity:.3}.zx{color:var(--gold);font-size:18px}.zsure{width:auto;padding:0 8px;font-size:13px;font-weight:700}
+.zf{display:flex;gap:8px;margin-top:10px}.nogap .zf>*+*{margin-right:8px}
+.zf input{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px "IBM Plex Sans Arabic",sans-serif;padding:0 12px}
+.zf button{min-height:46px;border:0;border-radius:12px;background:var(--teal);color:var(--card);font-weight:600;padding:0 18px}
 .qfoot{margin-top:18px;text-align:center}
 .qs{font-size:13px;color:var(--mute);margin:6px 0 0}
 .qbar{height:8px;border-radius:4px;background:var(--off);margin:8px auto 0;max-width:320px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold);border-radius:4px}
@@ -100,6 +146,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .qopt[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
 .pr{font-size:13px;color:var(--gold);font-weight:600;white-space:nowrap}
 .w{font-size:13px;color:var(--mute);white-space:nowrap}
+.dua{margin:26px auto 0;max-width:420px;text-align:center;font:600 15px/1.9 "Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;color:var(--teal);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .note{font-size:13px;color:var(--mute);text-align:center;margin-top:18px}
 </style>
 <section id="vDay">
@@ -109,12 +156,16 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
       <h1 id="dName">اليوم</h1>
       <p id="dDate"></p>
       <p id="dScore"></p>
+      <p id="dStreak" class="streak"></p>
       <div class="nav"><button id="prev">› اليوم اللي قبله</button><button id="next">اللي بعده ‹</button></div>
     </div>
   </div>
+  <div id="pBox"></div>
   <div id="tasks"></div>
+  <div class="addt"><button class="qlink" id="aOpen">+ ضيفي مهمة بتاعتك</button><form id="aForm" hidden><input id="aIn" maxlength="40" placeholder="زي: صدقة، بر الوالدين" aria-label="اسم المهمة"><button type="submit">ضيفي</button></form></div>
+  <div class="note2"><h2>خاطرة اليوم</h2><textarea id="nIn" rows="3" placeholder="إيه اللي عملتيه كويس النهارده؟ وإيه اللي هتحسّنيه بكره؟"></textarea><p class="qs" id="nSt"></p></div>
   <div id="qFoot" class="qfoot"></div>
-  <p class="note" id="st">جاري التحميل…</p>
+  <p class="note" id="st"></p>
 </section>
 
 <style>
@@ -127,7 +178,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sum span{font-size:13px;color:var(--mute)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .cal .h{font-size:12px;color:var(--mute);text-align:center;padding:4px 0}
-.cal button{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;line-height:1.1}
+.cal button{aspect-ratio:1;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;line-height:1.1}
 .cal button i{font-style:normal;font-weight:600;font-size:15px}
 .cal button small{font-size:11px;opacity:.85}
 .cal button.today{outline:2px solid var(--teal);outline-offset:1px}
@@ -138,20 +189,22 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <section id="vMon" hidden>
   <div class="mh"><button id="mPrev" aria-label="الشهر اللي فات">›</button><h1 id="mName"></h1><button id="mNext" aria-label="الشهر اللي بعده">‹</button></div>
   <div class="sum"><div><b id="mAvg">0%</b><span>متوسط الشهر</span></div><div><b id="mDays">0</b><span>أيام اتسجلت</span></div><div><b id="mBest">—</b><span>أعلى يوم</span></div></div>
+  <div class="wk" id="wk"></div>
   <div class="cal" id="cal"></div>
   <div class="leg"><span><i style="background:var(--off)"></i>مفيش</span><span><i style="background:#f6d3e3"></i>أقل من 50%</span><span><i style="background:#c08ae0"></i>50–80%</span><span><i style="background:#5b2a86"></i>80% وأكتر</span></div>
+  <div class="bk" id="bk" hidden><h2>نسخة احتياطية</h2><p class="qs">علاماتك محفوظة على الموبايل ده بس. احفظي نسخة كل فترة عشان لو غيّرتي الموبايل أو اتمسحت بيانات المتصفح ترجّعيها.</p><div class="bkb"><button id="bkSave">احفظي نسخة</button><label class="bkl">رجّعي نسخة<input type="file" id="bkFile" accept=".json,application/json" hidden></label></div><p class="qs" id="bkSt"></p></div>
 </section>
 
 <style>
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
-.zmsg{display:table;margin:10px auto 0;background:light-dark(#fbeaf0,#3a1d2b);color:light-dark(#993556,#f4b3cc);font-weight:600;border-radius:999px;padding:6px 18px;font-size:15px;transition:transform .2s}
-.orb{-webkit-tap-highlight-color:transparent;position:relative;display:block;margin:8px auto 6px;width:min(300px,82vw);aspect-ratio:1;border:0;background:none;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .08s}
+.zmsg{display:table;margin:10px auto 0;background:var(--pbg);color:var(--ptx);font-weight:600;border-radius:999px;padding:6px 18px;font-size:15px;transition:transform .2s}
+.orb{-webkit-tap-highlight-color:transparent;position:relative;display:block;margin:8px auto 6px;width:280px;height:280px;width:min(300px,82vw);height:min(300px,82vw);aspect-ratio:1;border:0;background:none;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .08s}
 .orb:active{transform:scale(.97)}
 .orb svg{width:100%;height:100%;display:block}
 .orb .ct{position:absolute;left:0;right:0;bottom:21%;text-align:center;color:#fff;pointer-events:none}
-.orb b{display:block;font:700 clamp(34px,10vw,46px)/1 "Noto Kufi Arabic",sans-serif}
+.orb b{display:block;font:700 40px/1 "Noto Kufi Arabic",sans-serif;font:700 clamp(34px,10vw,46px)/1 "Noto Kufi Arabic",sans-serif}
 .orb .ct span{display:block;font-size:13px;opacity:.85;margin-top:6px}
 .rt{fill:none;stroke:var(--off);stroke-width:10}
 .rf{fill:none;stroke:var(--gold);stroke-width:10;stroke-linecap:round}
@@ -175,12 +228,13 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <p class="zmsg" id="zMsg">يلا نبدأ</p>
   <button class="orb" id="bead" aria-label="سبّحي"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="zSky" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#8a4fbf"/><stop offset=".6" stop-color="#5b2a86"/><stop offset="1" stop-color="#3a1559"/></radialGradient><mask id="zMask"><circle cx="100" cy="76" r="30" fill="#fff"/><circle id="zSh" cx="100" cy="76" r="30" fill="#000"/></mask></defs><circle class="rt" cx="100" cy="100" r="92"/><circle id="zRing" class="rf" cx="100" cy="100" r="92" stroke-dasharray="578.05" stroke-dashoffset="578.05" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="82" fill="url(#zSky)"/><g id="zMoon"><circle id="zHalo" cx="100" cy="76" r="40" fill="#fbeaf0" opacity="0"/><circle cx="100" cy="76" r="30" fill="#fbeaf0" opacity=".12"/><circle cx="100" cy="76" r="30" fill="#fbeaf0" mask="url(#zMask)"/></g><polygon class="zst" points="54.0,53.0 55.9,57.5 60.7,57.8 57.0,61.0 58.1,65.7 54.0,63.1 49.9,65.7 51.0,61.0 47.3,57.8 52.1,57.5" fill="#f7b3d0" stroke="#f7b3d0" stroke-width="1.8" stroke-linejoin="round" opacity="1"/><polygon class="zst" points="150.0,56.5 151.5,60.0 155.2,60.3 152.4,62.8 153.2,66.4 150.0,64.5 146.8,66.4 147.6,62.8 144.8,60.3 148.5,60.0" fill="#f1e6fb" stroke="#f1e6fb" stroke-width="1.4" stroke-linejoin="round" opacity="0.95"/><polygon class="zst" points="146.0,125.5 147.7,129.6 152.2,130.0 148.8,132.9 149.8,137.3 146.0,134.9 142.2,137.3 143.2,132.9 139.8,130.0 144.3,129.6" fill="#f7b3d0" stroke="#f7b3d0" stroke-width="1.6" stroke-linejoin="round" opacity="0.95"/><polygon class="zst" points="58.0,127.0 59.3,130.2 62.8,130.5 60.1,132.7 60.9,136.0 58.0,134.2 55.1,136.0 55.9,132.7 53.2,130.5 56.7,130.2" fill="#f1e6fb" stroke="#f1e6fb" stroke-width="1.2" stroke-linejoin="round" opacity="0.9"/><polygon class="zst" points="120.0,36.2 121.0,38.6 123.6,38.8 121.6,40.5 122.2,43.1 120.0,41.7 117.8,43.1 118.4,40.5 116.4,38.8 119.0,38.6" fill="#f1e6fb" stroke="#f1e6fb" stroke-width="0.9" stroke-linejoin="round" opacity="0.85"/><polygon class="zst" points="80.0,41.0 80.8,42.9 82.9,43.1 81.3,44.4 81.8,46.4 80.0,45.4 78.2,46.4 78.7,44.4 77.1,43.1 79.2,42.9" fill="#f7b3d0" stroke="#f7b3d0" stroke-width="0.8" stroke-linejoin="round" opacity="0.85"/><circle cx="162" cy="100" r="1.3" fill="#fff" opacity=".5"/><circle cx="40" cy="98" r="1.3" fill="#fff" opacity=".5"/></svg><span class="ct"><b id="zN">٠</b><span id="zT"></span></span></button>
   <div class="sr"><span style="align-self:center;font-size:14px;color:var(--mute)">الهدف:</span><span id="goals"></span><button id="zReset">ابدأ من الأول</button></div>
-  <div class="tot"><h2>ورد النهارده · اختاري الذكر</h2><div class="list" id="zTot"></div></div>
+  <div class="tot"><h2 class="toth"><span>ورد النهارده · اختاري الذكر</span><button class="qlink" id="zEd">عدّلي الأذكار</button></h2><div class="list" id="zTot"></div><div id="zAdd"></div></div>
 </section>
+<p class="dua">ادعوا لأخي وعمي بالرحمة والمغفرة، وأن يجمعني الله بهما في الفردوس الأعلى 🤍</p>
 </div>
 
 <style>
-.ov{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .ov[hidden]{display:none}
 .sh{background:var(--bg);width:100%;max-width:620px;max-height:92vh;border-radius:22px 22px 0 0;display:flex;flex-direction:column}
 .shh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
@@ -193,7 +247,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .zk .c{display:inline-block;margin-top:10px;background:var(--off);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--teal)}
 .zk.done{opacity:.5}.zk.done .c{background:var(--gold);color:#fff}
 .shf{padding:12px 14px 18px;border-top:1px solid var(--line)}
-.shf button{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--teal);color:#fff;font-weight:600;font-size:16px}
+.shf button{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--teal);color:var(--card);font-weight:600;font-size:16px}
 .src{font-size:12px;color:var(--mute);text-align:center;margin:4px 0 8px}
 </style>
 <div class="rov" id="rov" hidden role="dialog" aria-modal="true" aria-labelledby="rT">
@@ -201,6 +255,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <div class="rpg" id="rPg"></div>
   <div class="rf"><button id="rB">› اللي قبلها</button><button class="rn" id="rN"></button></div>
 </div>
+<div class="ov" id="hov" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="hT">
+  <div class="shh"><h2 id="hT">عايزة تحفظي أنهي سورة؟</h2><button id="hX" aria-label="قفل">×</button></div>
+  <div class="shb"><p class="qs" style="margin:0 0 8px">كل يوم هيظهرلك نص صفحة من السورة، وتحته اللي حفظتيه امبارح عشان تراجعيه.</p><input class="hfind" id="hF" type="search" placeholder="دوّري على سورة" aria-label="دوّري على سورة"><div class="hgrid" id="hList"><p class="qs">جاري التحميل…</p></div></div>
+</div></div>
 <div class="ov" id="qov" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="qT">
   <div class="shh"><h2 id="qT">عايزة تختمي القرآن في قد إيه؟</h2></div>
   <div class="shb"><p class="qs" style="margin:0 0 4px">اختاري مرة واحدة، والقراءة هتتوزّع على الصلوات في قائمة كل يوم.</p><div id="qList" style="display:grid;gap:10px"></div></div>
@@ -223,7 +281,7 @@ const SEC=[["الفجر",[["a1","أذكار الاستيقاظ",2],["a2","الس
 ["القرآن والصيام",[["g1","حفظ نصف صفحة",2],["g3","الصيام",5,"monthu"]]],
 ["أذكار متنوعة",[["h1","الخلاء",2],["h2","لبس الثوب وخلعه",2],["h3","الوضوء",2],["h4","دخول المنزل والخروج",2],["h5","الأكل والشرب",2],["h6","الركوب",2],["h7","قبل النوم",2]]],
 ["ورد الذكر",[["j1","لا حول ولا قوة إلا بالله · ١٠٠ مرة",2],["j2","ربِّ إني لما أنزلتَ إليَّ من خيرٍ فقير · ١٠٠ مرة",2]]],
-["أعمال الجمعة",[["i1","معاهدة سنن الفطرة",1,"fri"],["i2","غسل الجمعة",1,"fri"],["i3","الطيب",1,"fri"],["i4","السواك",1,"fri"],["i5","سورة الكهف",1,"fri"],["i6","الصلاة على النبي ﷺ ١٠٠ مرة",1,"fri"]]]];
+["أعمال الجمعة",[["i2","غسل الجمعة",1,"fri"],["i3","الطيب",1,"fri"],["i4","السواك",1,"fri"],["i5","سورة الكهف",1,"fri"],["i6","الصلاة على النبي ﷺ ١٠٠ مرة",1,"fri"]]]];
 const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const ok=(t,wd)=>!t[3]||(t[3]=="q"?qOn():t[3]=="fri"?wd==5:t[3]=="nofri"?wd!=5:wd==1||wd==4);
 const p2=n=>String(n).padStart(2,"0");
@@ -231,11 +289,13 @@ const key=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
 const fromKey=k=>{const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c)};
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const ar=n=>n.toLocaleString("ar-EG");
-const fmtD=new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long"});
-const fmtH=new Intl.DateTimeFormat("ar-EG-u-ca-islamic-umalqura",{day:"numeric",month:"long"});
-const fmtM=new Intl.DateTimeFormat("ar-EG",{month:"long",year:"numeric"});
-const tasksOf=wd=>SEC.map(([n,l])=>[n,l.filter(t=>ok(t,wd))]).filter(s=>s[1].length);
-const maxOf=wd=>tasksOf(wd).reduce((s,[,l])=>s+l.reduce((a,t)=>a+t[2],0),0);
+const AMON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const mkFmt=(loc,o,fb)=>{try{const f=new Intl.DateTimeFormat(loc,o);f.format(new Date());return f}catch(e){return{format:fb}}};
+const fmtD=mkFmt("ar-EG",{day:"numeric",month:"long"},d=>ar(d.getDate())+" "+AMON[d.getMonth()]);
+const fmtH=mkFmt("ar-EG-u-ca-islamic-umalqura",{day:"numeric",month:"long"},()=>"");
+const fmtM=mkFmt("ar-EG",{month:"long",year:"numeric"},d=>AMON[d.getMonth()]+" "+ar(d.getFullYear()));
+const tasksOf=(wd,k)=>{const r=SEC.map(([n,l])=>[n,l.filter(t=>ok(t,wd))]).filter(s=>s[1].length);try{const rs=ramSec(k);if(rs){r.splice(0,0,rs);r.forEach(x=>{x[1]=x[1].filter(t=>t[0]!=="g3")})}}catch(e){}if(myTasks.length)r.push(["مهامي",myTasks.map(t=>[t.id,t.n,2,"mine"])]);return r};
+const maxOf=(wd,k)=>tasksOf(wd,k).reduce((s,[,l])=>s+l.reduce((a,t)=>a+t[2],0),0);
 const W={};SEC.forEach(([,l])=>l.forEach(t=>W[t[0]]=t));
 
 // ===== نصوص الأذكار (من حصن المسلم) =====
@@ -260,6 +320,8 @@ const ME=(m)=>{const a=m?"أصبحنا وأصبح":"أمسينا وأمسى",t=m
  ["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.",10],
  ["سبحان الله وبحمده.",100],["أستغفر الله وأتوب إليه.",100],["اللهم صلِّ وسلم على نبينا محمد.",10]]};
 const AZ={
+ iftar:["دعاء الإفطار",[["ذهب الظمأ، وابتلّت العروق، وثبت الأجر إن شاء الله.",1,"عند الإفطار"]]],
+ qadr:["دعاء ليلة القدر",[["اللهم إنك عفوٌّ تحب العفو فاعفُ عني.",1,"أكثري منه في العشر الأواخر"]]],
  wake:["أذكار الاستيقاظ",[["الحمد لله الذي أحيانا بعد ما أماتنا، وإليه النشور.",1],["الحمد لله الذي عافاني في جسدي، وردَّ عليَّ روحي، وأذن لي بذكره.",1]]],
  after:["أذكار بعد الصلاة",[["أستغفر الله.",3],["اللهم أنت السلام، ومنك السلام، تباركت يا ذا الجلال والإكرام.",1],["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجَدِّ منك الجَدُّ.",1],["سبحان الله.",33],["الحمد لله.",33],["الله أكبر.",33],["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.",1,"تمام المئة"],["آية الكرسي: "+KURSI,1],["الإخلاص والفلق والناس",1,"وتُقرأ ٣ مرات بعد الفجر والمغرب"],["اللهم أعنِّي على ذكرك وشكرك وحسن عبادتك.",1]]],
  morning:["أذكار الصباح",ME(1)],evening:["أذكار المساء",ME(0)],
@@ -270,16 +332,22 @@ const AZ={
  eat:["الأكل والشرب",[["بسم الله.",1,"قبل الأكل"],["بسم الله في أوله وآخره.",1,"لو نسيت في الأول"],["الحمد لله الذي أطعمني هذا ورزقنيه من غير حولٍ مني ولا قوة.",1,"بعد الأكل"]]],
  ride:["دعاء الركوب",[["بسم الله، الحمد لله، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ • وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ﴾، الحمد لله، الحمد لله، الحمد لله، الله أكبر، الله أكبر، الله أكبر، سبحانك اللهم إني ظلمت نفسي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.",1]]],
  sleep:["أذكار قبل النوم",[["الإخلاص والفلق والناس",3,"تجمعي كفيكِ وتنفثي فيهما وتقرئي، ثم تمسحي بهما ما استطعتِ من جسدك"],["آية الكرسي: "+KURSI,1],[BAQ,1,"آخر آيتين من سورة البقرة"],["باسمك ربي وضعت جنبي، وبك أرفعه، إن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين.",1],["اللهم قني عذابك يوم تبعث عبادك.",3],["باسمك اللهم أموت وأحيا.",1],["سبحان الله.",33],["الحمد لله.",33],["الله أكبر.",34]]]};
-const TZ={a1:"wake",a4:"after",b3:"after",c2:"after",d2:"after",e2:"after",a5:"morning",c3:"evening",h1:"khala",h2:"cloth",h3:"wudu",h4:"home",h5:"eat",h6:"ride",h7:"sleep"};
+const TZ={r3:"iftar",r5:"qadr",a1:"wake",a4:"after",b3:"after",c2:"after",d2:"after",e2:"after",a5:"morning",c3:"evening",h1:"khala",h2:"cloth",h3:"wudu",h4:"home",h5:"eat",h6:"ride",h7:"sleep"};
 const SB=["سبحان الله وبحمده","أستغفر الله وأتوب إليه","لا إله إلا الله","اللهم صلِّ وسلم على نبينا محمد","لا حول ولا قوة إلا بالله","سبحان الله","الحمد لله","الله أكبر","ربِّ إني لما أنزلتَ إليَّ من خيرٍ فقير"];
 const ORD=[4,8,0,1,2,3,5,6,7];
+let zOrd=ORD.slice(),zCus={},zEdit=false;try{const z=JSON.parse(localStorage.getItem("ramadan-zlist")||"null");if(z&&Array.isArray(z.o)&&z.o.length){zOrd=z.o;zCus=z.c||{}}}catch(e){}
+const zTxt=id=>typeof id==="number"?SB[id]:(zCus[id]||"");
+const zId=v=>/^\d+$/.test(v)?+v:v;
+function zSaveList(){try{localStorage.setItem("ramadan-zlist",JSON.stringify({o:zOrd,c:zCus}))}catch(e){}setSave()}
 const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const SBT={j1:4,j2:8};
 const frac=(k,id)=>{if((data[k]||[]).includes(id))return 1;if(SBT[id]!=null)return Math.min(((cnt[k]||{})[SBT[id]])||0,100)/100;const p=(prog[k]||{})[id];if(!p||!TZ[id])return 0;const l=AZ[TZ[id]][1];return l.reduce((a,x,i)=>a+Math.min(p[i]||0,x[1])/x[1],0)/l.length};
-const scoreOf=(k)=>{const wd=fromKey(k).getDay();return Math.round(tasksOf(wd).reduce((s,[,l])=>s+l.reduce((a,t)=>a+t[2]*frac(k,t[0]),0),0)*10)/10};
+const scoreOf=(k)=>{const wd=fromKey(k).getDay();return Math.round(tasksOf(wd,k).reduce((s,[,l])=>s+l.reduce((a,t)=>a+t[2]*frac(k,t[0]),0),0)*10)/10};
 const hasAny=k=>(data[k]||[]).length>0||Object.values(prog[k]||{}).some(p=>p.some(n=>n>0))||Object.values(SBT).some(i=>((cnt[k]||{})[i]||0)>0);
 
 let data={},cur=today(),mon=new Date(cur.getFullYear(),cur.getMonth(),1),db=null,col=null;
+let myTasks=[],pCity=null,notes={};try{myTasks=JSON.parse(localStorage.getItem("ramadan-mine")||"[]")||[];pCity=JSON.parse(localStorage.getItem("ramadan-city")||"null");notes=JSON.parse(localStorage.getItem("ramadan-notes")||"{}")||{}}catch(e){}
+if(!Array.isArray(myTasks))myTasks=[];
 const LS="ramadan-prep-v1";
 let prog={};try{data=JSON.parse(localStorage.getItem(LS)||"{}")||{};prog=JSON.parse(localStorage.getItem("ramadan-prep-p1")||"{}")||{}}catch(e){}
 const $=id=>document.getElementById(id);
@@ -290,6 +358,46 @@ const $=id=>document.getElementById(id);
   if(m==9){if(i==0)$("cd").textContent="رمضان كريم، تقبّل الله منا ومنكم";else $("cd").innerHTML="باقي <b>"+ar(i)+"</b> يوم على رمضان";break}
   d.setDate(d.getDate()+1)}}catch(e){}}
 
+// ===== وضع رمضان =====
+const hijFmt=(()=>{try{const f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{month:"numeric",day:"numeric"});f.formatToParts(new Date());return f}catch(e){return null}})();
+const ramC={};
+function ramDay(k){if(!k||!hijFmt)return 0;if(k in ramC)return ramC[k];let r=0;try{const p=hijFmt.formatToParts(fromKey(k)),m=+p.find(x=>x.type=="month").value,d=+p.find(x=>x.type=="day").value;if(m===9)r=d}catch(e){}return ramC[k]=r}
+function ramSec(k){const d=ramDay(k);if(!d)return null;const l=[["r0","صيام رمضان",5],["r1","صلاة التراويح",4],["r2","السحور",2],["r3","دعاء الإفطار",1]];
+  if(d>=21)l.push(["r4","قيام الليل · العشر الأواخر",4],["r5","دعاء ليلة القدر",1]);return["رمضان · اليوم "+ar(d),l]}
+// ===== مواعيد الصلاة =====
+const CITIES=[["مصر",[["القاهرة",30.0444,31.2357],["الجيزة",30.0131,31.2089],["الإسكندرية",31.2001,29.9187],["بورسعيد",31.2653,32.3019],["السويس",29.9668,32.5498],["الإسماعيلية",30.5965,32.2715],["دمياط",31.4165,31.8133],["المنصورة",31.0409,31.3785],["طنطا",30.7865,31.0004],["الزقازيق",30.5877,31.502],["بنها",30.466,31.1858],["شبين الكوم",30.5503,31.0106],["دمنهور",31.0341,30.4682],["كفر الشيخ",31.1107,30.9388],["الفيوم",29.3084,30.8428],["بني سويف",29.0661,31.0994],["المنيا",28.0871,30.7618],["أسيوط",27.1783,31.1859],["سوهاج",26.5591,31.6957],["قنا",26.1551,32.716],["الأقصر",25.6872,32.6396],["أسوان",24.0889,32.8998],["الغردقة",27.2579,33.8116],["مرسى مطروح",31.3543,27.2373],["العريش",31.1316,33.7984],["شرم الشيخ",27.9158,34.3299],["الخارجة",25.439,30.5586]],"eg"],
+ ["السعودية",[["مكة المكرمة",21.3891,39.8579],["المدينة المنورة",24.5247,39.5692],["الرياض",24.7136,46.6753],["جدة",21.4858,39.1925],["الدمام",26.4207,50.0888]],"sa"],
+ ["الكويت",[["الكويت",29.3759,47.9774]],"kw"],["قطر",[["الدوحة",25.2854,51.531]],"qa"],["الإمارات",[["دبي",25.2048,55.2708],["أبوظبي",24.4539,54.3773]],"ae"],["الأردن",[["عمّان",31.9454,35.9284]],"jo"]];
+const PMETH={eg:{f:19.5,i:17.5},sa:{f:18.5,im:90},kw:{f:18,i:17.5},qa:{f:18,im:90},ae:{f:18.2,i:18.2},jo:{f:18,i:18}};
+const dr=Math.PI/180,sin=x=>Math.sin(x*dr),cos=x=>Math.cos(x*dr),tan=x=>Math.tan(x*dr),asin=x=>Math.asin(x)/dr,acos=x=>Math.acos(x)/dr,atan2=(y,x)=>Math.atan2(y,x)/dr,acot=x=>Math.atan(1/x)/dr;
+const fixA=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
+function sunPos(jd){const D=jd-2451545,g=fixA(357.529+.98560028*D,360),q=fixA(280.459+.98564736*D,360),L=fixA(q+1.915*sin(g)+.02*sin(2*g),360),e=23.439-.00000036*D,RA=atan2(cos(e)*sin(L),cos(L))/15;return{d:asin(sin(e)*sin(L)),eq:q/15-fixA(RA,24)}}
+function pTimes(date,lat,lng,mt){const y=date.getFullYear(),mo=date.getMonth()+1,da=date.getDate();
+  const Y=mo<=2?y-1:y,M=mo<=2?mo+12:mo,A=Math.floor(Y/100),B=2-A+Math.floor(A/4),jd0=Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+da+B-1524.5-lng/(15*24);
+  const mid=t=>fixA(12-sunPos(jd0+t).eq,24);
+  const at=(ang,t,ccw)=>{const p=sunPos(jd0+t),T=acos((-sin(ang)-sin(p.d)*sin(lat))/(cos(p.d)*cos(lat)))/15;return mid(t)+(ccw?-T:T)};
+  const asrT=t=>{const p=sunPos(jd0+t);return at(-acot(1+tan(Math.abs(lat-p.d))),t)};
+  let t={f:5,s:6,z:12,a:13,m:18,i:18};
+  for(let it=0;it<2;it++){t={f:at(mt.f,t.f/24,true),s:at(.833,t.s/24,true),z:mid(t.z/24),a:asrT(t.a/24),m:at(.833,t.m/24),i:mt.im?0:at(mt.i,t.i/24)}}
+  if(mt.im)t.i=t.m+mt.im/60;
+  const base=Date.UTC(y,mo-1,da),out={};for(const k in t){out[k]=new Date(base+(t[k]-lng/15)*3600e3)}return out}
+function cityObj(){if(!pCity)return null;for(const[,l,m]of CITIES)for(const c of l)if(c[0]===pCity)return{n:c[0],lat:c[1],lng:c[2],m:PMETH[m]};return null}
+const hm=d=>{let h=d.getHours(),mi=d.getMinutes();const ap=h<12?"ص":"م";h=h%12||12;return ar(h)+":"+(mi<10?"٠":"")+ar(mi)+" "+ap};
+const PN=[["f","الفجر"],["s","الشروق"],["z","الظهر"],["a","العصر"],["m","المغرب"],["i","العشاء"]];
+let pT=null,pTick=0;
+function pCard(){const c=cityObj();if(!c)return'<div class="pc"><button class="qlink" id="pPick">اختاري مدينتك عشان تظهر مواعيد الصلاة</button></div>';
+  let T;try{T=pTimes(cur,c.lat,c.lng,c.m)}catch(e){return""}pT=T;
+  const now=new Date(),isT=key(cur)===key(today());let nx=null;if(isT)for(const[k]of PN){if(k!=="s"&&T[k]>now){nx=k;break}}
+  let h='<div class="pc"><div class="pch"><b>مواعيد الصلاة · '+esc(c.n)+'</b><button class="qlink" id="pPick">غيّري</button></div><div class="pgr">';
+  PN.forEach(([k,n])=>{h+='<div class="pi'+(k===nx?" on":"")+(k==="s"?" psr":"")+'"><span>'+n+'</span><b>'+hm(T[k])+'</b></div>'});
+  h+='</div>'+(nx?'<p class="qs" id="pNext"></p>':'')+'<p class="qs" style="font-size:11px">مواعيد تقريبية محسوبة على الموبايل، وممكن تفرق دقيقة أو اتنين عن مواعيد مدينتك الرسمية.</p></div>';return h}
+function pNextTxt(){const el=$("pNext");if(!el||!pT)return;const now=new Date();for(const[k,n]of PN){if(k==="s")continue;if(pT[k]>now){const mins=Math.round((pT[k]-now)/60000),hh=Math.floor(mins/60),mm=mins%60;
+  el.textContent="الصلاة الجاية: "+n+" بعد "+(hh?ar(hh)+" ساعة"+(mm?" و":""):"")+(mm||!hh?ar(mm)+" دقيقة":"");return}}el.textContent=""}
+function pPick(){const sel=document.createElement("select");sel.id="pSel";sel.innerHTML='<option value="">اختاري مدينتك</option>'+CITIES.map(([g,l])=>'<optgroup label="'+g+'">'+l.map(c=>'<option'+(c[0]===pCity?" selected":"")+'>'+c[0]+'</option>').join("")+'</optgroup>').join("");
+  const box=$("pBox");box.innerHTML='<div class="pc"><label class="pch" for="pSel"><b>اختاري مدينتك</b></label></div>';box.firstChild.appendChild(sel);sel.focus();
+  sel.addEventListener("change",()=>{if(!sel.value)return;pCity=sel.value;try{localStorage.setItem("ramadan-city",JSON.stringify(pCity))}catch(e){}setSave();renderDay()})}
+document.addEventListener("click",e=>{if(e.target.closest("#pPick"))pPick()});
+setInterval(()=>{if(!$("vDay").hidden)pNextTxt()},30000);
 // ===== خطة الختمة =====
 const QI=["qf","qd","qa","qm","qi"],QPG={1:[4,4,4,4,4],2:[2,2,2,2,2],3:[2,1,1,1,2]},QL={1:"شهر",2:"شهرين",3:"٣ شهور"},QTOT=604;
 const QDESC={1:"٤ صفحات بعد كل صلاة",2:"صفحتين بعد كل صلاة",3:"صفحتين بعد الفجر والعشا، وصفحة بعد باقي الصلوات"};
@@ -297,13 +405,15 @@ let qPlan=null;try{qPlan=JSON.parse(localStorage.getItem("ramadan-khatma")||"nul
 const qOn=()=>!!(qPlan&&QPG[qPlan.m]);
 const pgTxt=n=>n==1?"صفحة":n==2?"صفحتين":ar(n)+" صفحات";
 function qName(id){return "قراءة "+pgTxt(QPG[qPlan.m][QI.indexOf(id)])}
-function qSave(){try{localStorage.setItem("ramadan-khatma",JSON.stringify(qPlan))}catch(e){}if(col)db.doc(col+"/settings").set({khatma:qPlan}).catch(()=>{})}
-function qDone(){if(!qOn())return 0;let n=qPlan.b||0;const t=today(),pg=QPG[qPlan.m];for(let d=fromKey(qPlan.s);d<=t;d.setDate(d.getDate()+1)){const dd=data[key(d)]||[];QI.forEach((id,i)=>{if(dd.includes(id))n+=pg[i]})}return Math.min(QTOT,n)}
+function setSave(){if(col)db.doc(col+"/settings").set({khatma:qPlan,hifz:hPlan||null,mine:myTasks,city:pCity||null,zlist:{o:zOrd,c:zCus}}).catch(()=>{})}
+function qSave(){try{localStorage.setItem("ramadan-khatma",JSON.stringify(qPlan))}catch(e){}setSave()}
+function qDone(){if(!qOn())return 0;let n=(qPlan.b||0)+(qPlan.x||0);const pg=QPG[qPlan.m],all=!(qPlan.b>0),t=key(today());
+  for(const k in data){if(k>t||(!all&&k<qPlan.s))continue;const dd=data[k]||[];QI.forEach((id,i)=>{if(dd.includes(id))n+=pg[i]})}return Math.min(QTOT,n)}
 function qFoot(){const el=$("qFoot");if(!el)return;
   if(!qOn()){el.innerHTML=`<button class="qlink" id="qOpen">اختاري خطة لختم القرآن</button>`;return}
   const done=qDone();
   if(done>=QTOT){el.innerHTML=`<p class="qok">ما شاء الله، ختمتي القرآن 🤍</p><button class="qlink" id="qOpen">ابدئي ختمة جديدة</button>`;return}
-  el.innerHTML=`<p class="qs">ختمة في ${QL[qPlan.m]} · خلصتي ${ar(done)} من ${ar(QTOT)} صفحة</p><div class="qbar"><i style="width:${(done/QTOT*100).toFixed(1)}%"></i></div><button class="qlink" id="qOpen">غيّري خطة الختمة</button>`}
+  el.innerHTML=`<p class="qs">ختمة في ${QL[qPlan.m]} · خلصتي ${ar(done)} من ${ar(QTOT)} صفحة</p><div class="qbar"><i style="width:${(done/QTOT*100).toFixed(1)}%"></i></div><button class="qmore" id="fOpen">📖 اقرئي صفحات زيادة</button><p class="qs" style="margin-top:4px">الصفحات الزيادة بتتحسب في الختمة، والورد اللي بعدها بيكمّل من بعدها.</p><button class="qlink" id="qOpen">غيّري خطة الختمة</button>`}
 function qShow(){$("qList").innerHTML=[1,2,3].map(m=>`<button class="qopt" data-m="${m}"${qOn()&&qPlan.m==m?' aria-pressed="true"':""}><b>ختمة في ${QL[m]}</b><span>${QDESC[m]}</span></button>`).join("");$("qov").hidden=false}
 function qHide(){$("qov").hidden=true}
 $("qList").addEventListener("click",e=>{const o=e.target.closest(".qopt");if(!o)return;const m=+o.dataset.m;
@@ -311,50 +421,126 @@ $("qList").addEventListener("click",e=>{const o=e.target.closest(".qopt");if(!o)
   if(had&&!fin&&QI.some(id=>(data[key(t)]||[]).includes(id)))y.setDate(y.getDate()+1);
   qPlan={m,s:key(y),b};qSave();qHide();renderDay()});
 $("qSkip").onclick=()=>{if(!qPlan)qPlan={skip:true};qSave();qHide();renderDay()};
-document.addEventListener("click",e=>{if(e.target.closest("#qOpen"))qShow()});
+document.addEventListener("click",e=>{if(e.target.closest("#qOpen"))qShow();if(e.target.closest("#fOpen"))fOpen()});
 // ===== قارئ المصحف (نص مجمع الملك فهد · حفص · إصدار ١٨) =====
 const QPR=["الفجر","الظهر","العصر","المغرب","العشاء"];
-let QD=null,qLoading=null,rTask=null,rFrom=1,rLen=1,rI=0,rDay=null;
+let rMode="q",QD=null,qLoading=null,rTask=null,rFrom=1,rLen=1,rI=0,rDay=null;
 let qfs=22;try{qfs=+localStorage.getItem("ramadan-qfs")||22}catch(e){}
 function qLoad(){if(QD)return Promise.resolve(QD);if(qLoading)return qLoading;
   qLoading=fetch("quran.html").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const o=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
     const st=document.createElement("style");st.textContent='@font-face{font-family:qhafs;src:url(data:font/woff2;base64,'+o.font+') format("woff2");font-display:block}';document.head.appendChild(st);QD=o;return o})
   .catch(e=>{qLoading=null;throw e});return qLoading}
-function rOpen(id){if(!qOn())return;rTask=id;rDay=key(cur);const i=QI.indexOf(id),len=QPG[qPlan.m][i];
+function rOpen(id){if(!qOn())return;rMode="q";rTask=id;rDay=key(cur);const i=QI.indexOf(id),len=QPG[qPlan.m][i];
   const done=qDone(),ticked=(data[rDay]||[]).includes(id);let from=ticked?done-len+1:done+1;from=Math.max(1,Math.min(604,from));
   rFrom=from;rLen=Math.max(1,Math.min(len,605-from));
   let saved=0;try{saved=+(localStorage.getItem("ramadan-rpos-"+rDay+"-"+id)||0)}catch(e){}
   rI=saved>=from&&saved<from+rLen?saved-from:0;
   $("rov").hidden=false;document.body.style.overflow="hidden";$("rPg").innerHTML='<div class="rload">جاري تحميل المصحف…</div>';$("rT").textContent="ورد بعد "+QPR[i];$("rS").textContent="";
   qLoad().then(()=>rDraw()).catch(()=>{$("rPg").innerHTML='<div class="rload">محتاجة نت أول مرة عشان المصحف يتحمّل. اتأكدي إنك متصلة وجربي تاني.</div>'})}
-function rDraw(){const p=rFrom+rI,rows=QD.pages[p-1];let h="";
+function pageOut(p){const rows=QD.pages[p-1];let h="";
   for(const[s,a,t]of rows){if(a===1){h+='<div class="rsh">سورة '+esc(QD.names[s])+'</div>';if(s!==1&&s!==9)h+='<div class="rbs">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>'}h+='<span>'+esc(t)+'</span> '}
   const first=rows[0][0],last=rows[rows.length-1][0],sn=first===last?QD.names[first]:QD.names[first]+" · "+QD.names[last];
   $("rPg").innerHTML='<div class="rtx" style="--qfs:'+qfs+'px">'+h+'</div><div class="rpn">'+ar(p)+'</div>';$("rPg").scrollTop=0;
-  $("rT").textContent="سورة "+sn;$("rS").textContent="الجزء "+ar(QD.juz[p-1])+" · "+ar(rI+1)+" من "+ar(rLen)+" · بعد "+QPR[QI.indexOf(rTask)];
-  $("rB").disabled=rI===0;$("rN").textContent=rI===rLen-1?"خلصت الورد ✓":"الصفحة اللي بعدها ‹";
+  $("rT").textContent="سورة "+sn}
+let fRead=0;
+function fOpen(){if(!qOn())return;rMode="f";fRead=0;$("rov").hidden=false;document.body.style.overflow="hidden";$("rPg").innerHTML='<div class="rload">جاري تحميل المصحف…</div>';$("rT").textContent="قراءة زيادة";$("rS").textContent="";
+  qLoad().then(()=>fDraw()).catch(()=>{$("rPg").innerHTML='<div class="rload">محتاجة نت أول مرة عشان المصحف يتحمّل. اتأكدي إنك متصلة وجربي تاني.</div>'})}
+function fDraw(){const done=qDone();$("rB").textContent="خلاص كده";$("rB").disabled=false;
+  if(done>=QTOT){$("rT").textContent="ما شاء الله";$("rS").textContent="";$("rPg").innerHTML='<div class="rload"><p style="font:700 20px \'Noto Kufi Arabic\',sans-serif;color:var(--teal)">ختمتي القرآن 🤍</p><p>ربنا يتقبّل منك.</p></div>';$("rN").textContent="تمام";return}
+  const p=done+1;pageOut(p);$("rS").textContent="قراءة زيادة · الجزء "+ar(QD.juz[p-1])+(fRead?" · قريتي "+ar(fRead)+(fRead==1?" صفحة":fRead==2?" صفحتين":fRead<=10?" صفحات":" صفحة")+" 👏":"");
+  $("rN").textContent="قريتها، اللي بعدها ‹"}
+function rDraw(){const p=rFrom+rI;pageOut(p);$("rS").textContent="الجزء "+ar(QD.juz[p-1])+" · "+ar(rI+1)+" من "+ar(rLen)+" · بعد "+QPR[QI.indexOf(rTask)];
+  $("rB").textContent="› اللي قبلها";$("rB").disabled=rI===0;$("rN").textContent=rI===rLen-1?"خلصت الورد ✓":"الصفحة اللي بعدها ‹";
   try{localStorage.setItem("ramadan-rpos-"+rDay+"-"+rTask,String(p))}catch(e){}}
-function rClose(){$("rov").hidden=true;document.body.style.overflow="";const b=$("tasks").querySelector('.rd[data-r="'+rTask+'"]');if(b)b.focus({preventScroll:true})}
-$("rX").onclick=rClose;
-$("rB").onclick=()=>{if(QD&&rI>0){rI--;rDraw()}};
-$("rN").onclick=()=>{if(!QD)return;if(rI<rLen-1){rI++;rDraw()}else{const k=rDay;if(!(data[k]||[]).includes(rTask)){if(key(cur)!==k)cur=fromKey(k);setTick(rTask,true)}rClose()}};
-$("rP").onclick=()=>{qfs=Math.min(34,qfs+2);try{localStorage.setItem("ramadan-qfs",qfs)}catch(e){}if(QD)rDraw()};
-$("rM").onclick=()=>{qfs=Math.max(16,qfs-2);try{localStorage.setItem("ramadan-qfs",qfs)}catch(e){}if(QD)rDraw()};
+function rClose(){$("rov").hidden=true;document.body.style.overflow="";const b=rMode=="f"?null:$("tasks").querySelector(rMode=="h"?'.rd[data-h]':'.rd[data-r="'+rTask+'"]');if(b)b.focus({preventScroll:true})}
+$("rX").onclick=()=>{const f=rMode=="f";rClose();if(f)renderDay()};
+$("rB").onclick=()=>{if(rMode=="f"){rClose();renderDay();return}if(rMode=="h"){rClose();hPick();return}if(QD&&rI>0){rI--;rDraw()}};
+$("rN").onclick=()=>{if(!QD)return;if(rMode=="f"){if(qDone()>=QTOT){rClose();renderDay();return}qPlan.x=(qPlan.x||0)+1;qSave();fRead++;fDraw();return}if(rMode=="h"){hDone();return}if(rI<rLen-1){rI++;rDraw()}else{const k=rDay;if(!(data[k]||[]).includes(rTask)){if(key(cur)!==k)cur=fromKey(k);setTick(rTask,true)}rClose()}};
+$("rP").onclick=()=>{qfs=Math.min(34,qfs+2);try{localStorage.setItem("ramadan-qfs",qfs)}catch(e){}if(QD)(rMode=="h"?hDraw():rMode=="f"?fDraw():rDraw())};
+$("rM").onclick=()=>{qfs=Math.max(16,qfs-2);try{localStorage.setItem("ramadan-qfs",qfs)}catch(e){}if(QD)(rMode=="h"?hDraw():rMode=="f"?fDraw():rDraw())};
 {let sx=0,sy=0;$("rPg").addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
- $("rPg").addEventListener("touchend",e=>{if(!QD)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+ $("rPg").addEventListener("touchend",e=>{if(!QD||rMode!=="q")return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
    if(dx>0&&rI<rLen-1){rI++;rDraw()}else if(dx<0&&rI>0){rI--;rDraw()}},{passive:true});}
 document.addEventListener("keydown",e=>{if(!$("rov").hidden&&e.key==="Escape")rClose()});
-function renderDay(){
+// ===== خطة الحفظ =====
+let hPlan=null;try{hPlan=JSON.parse(localStorage.getItem("ramadan-hifz")||"null")}catch(e){}
+const hOn=()=>!!(hPlan&&hPlan.s);
+const hCache={};
+function hUnits(s){if(hCache[s])return hCache[s];const out=[];
+  for(let p=0;p<604;p++){const rows=QD.pages[p];if(!rows.some(r=>r[0]===s))continue;
+    const tot=rows.reduce((a,r)=>a+r[2].length,0);let acc=0;
+    rows.forEach(r=>{const half=acc+r[2].length/2<tot/2?0:1;acc+=r[2].length;if(r[0]!==s)return;
+      const last=out[out.length-1];if(last&&last.p===p+1&&last.h===half)last.a.push(r);else out.push({p:p+1,h:half,a:[r]})})}
+  return hCache[s]=out}
+function hCount(){if(!hOn())return 0;let n=0;const t=today();for(let d=fromKey(hPlan.d);d<=t;d.setDate(d.getDate()+1)){if((data[key(d)]||[]).includes("g1"))n++}return n}
+function hName(){if(!hOn())return"حفظ نصف صفحة";return"حفظ نصف صفحة · سورة "+(hPlan.n||"")}
+function hSave(){try{localStorage.setItem("ramadan-hifz",JSON.stringify(hPlan))}catch(e){}setSave()}
+function hPick(){$("hov").hidden=false;$("hF").value="";
+  qLoad().then(()=>hList("")).catch(()=>{$("hList").innerHTML='<p class="qs">محتاجة نت أول مرة عشان المصحف يتحمّل.</p>'})}
+function hList(q){let h="";for(let s=1;s<=114;s++){const nm=QD.names[s];if(q&&nm.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,"").indexOf(q)<0&&String(s)!==q)continue;
+  h+='<button class="hs" data-s="'+s+'"'+(hOn()&&hPlan.s===s?' aria-pressed="true"':'')+'>'+esc(nm)+'<small>'+ar(s)+'</small></button>'}
+  $("hList").innerHTML=h||'<p class="qs">مفيش سورة بالاسم ده</p>'}
+$("hF").addEventListener("input",e=>{if(QD)hList(e.target.value.trim().replace(/[\u064B-\u065F\u0670]/g,""))});
+$("hX").onclick=()=>{$("hov").hidden=true};
+$("hList").addEventListener("click",e=>{const b=e.target.closest(".hs");if(!b)return;const s=+b.dataset.s,t=today(),y=new Date(t);
+  if((data[key(t)]||[]).includes("g1"))y.setDate(y.getDate()+1);
+  hPlan={s:s,n:QD.names[s],d:key(y)};hSave();$("hov").hidden=true;renderDay();hOpen()});
+function hOpen(){if(!hOn()){hPick();return}rMode="h";rDay=key(cur);$("rov").hidden=false;document.body.style.overflow="hidden";
+  $("rPg").innerHTML='<div class="rload">جاري تحميل المصحف…</div>';$("rT").textContent="حفظ اليوم";$("rS").textContent="";
+  qLoad().then(()=>hDraw()).catch(()=>{$("rPg").innerHTML='<div class="rload">محتاجة نت أول مرة عشان المصحف يتحمّل. اتأكدي إنك متصلة وجربي تاني.</div>'})}
+function hAyat(rows){let h="";for(const[s,a,t]of rows){if(a===1){h+='<div class="rsh">سورة '+esc(QD.names[s])+'</div>';if(s!==1&&s!==9)h+='<div class="rbs">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>'}h+='<span>'+esc(t)+'</span> '}return h}
+function hDraw(){const U=hUnits(hPlan.s),n=hCount(),ticked=(data[rDay]||[]).includes("g1");let i=ticked?n-1:n;
+  $("rB").textContent="غيّري السورة";$("rB").disabled=false;
+  if(i>=U.length){$("rT").textContent="سورة "+QD.names[hPlan.s];$("rS").textContent="";
+    $("rPg").innerHTML='<div class="rload"><p style="font:700 20px \'Noto Kufi Arabic\',sans-serif;color:var(--teal)">ما شاء الله، حفظتي السورة كلها 🤍</p><p>ربنا يثبّتها في قلبك. اختاري سورة جديدة تكمّلي بيها.</p></div>';
+    $("rN").textContent="اختاري سورة جديدة";return}
+  i=Math.max(0,i);const u=U[i];
+  $("rT").textContent="سورة "+QD.names[hPlan.s];$("rS").textContent="حفظ اليوم · "+ar(i+1)+" من "+ar(U.length)+" · صفحة "+ar(u.p);
+  let h='<p class="hsec">حفظ النهارده</p><div class="rtx" style="--qfs:'+qfs+'px">'+hAyat(u.a)+'</div>';
+  if(i>0)h+='<div class="hrev"><p class="hsec">راجعي اللي حفظتيه امبارح</p><div class="rtx" style="--qfs:'+qfs+'px">'+hAyat(U[i-1].a)+'</div></div>';
+  $("rPg").innerHTML=h;$("rPg").scrollTop=0;
+  $("rN").textContent=ticked?"تمام ✓":"حفظتها ✓"}
+function hDone(){const U=hUnits(hPlan.s);if(hCount()>=U.length&&!(data[rDay]||[]).includes("g1")){rClose();hPick();return}
+  if(!(data[rDay]||[]).includes("g1")){if(key(cur)!==rDay)cur=fromKey(rDay);setTick("g1",true)}rClose()}
+// ===== مهامي، الخاطرة، الأيام المتتالية، ملخص الأسبوع، النسخة الاحتياطية =====
+function mineSave(){try{localStorage.setItem("ramadan-mine",JSON.stringify(myTasks))}catch(e){}setSave()}
+$("aOpen").onclick=()=>{$("aForm").hidden=false;$("aOpen").hidden=true;$("aIn").focus()};
+$("aForm").addEventListener("submit",e=>{e.preventDefault();const v=$("aIn").value.trim().slice(0,40);if(!v)return;myTasks.push({id:"m"+Date.now().toString(36),n:v});mineSave();$("aIn").value="";$("aForm").hidden=true;$("aOpen").hidden=false;renderDay()});
+let nT=0;
+$("nIn").addEventListener("input",()=>{const k=key(cur),v=$("nIn").value;if(v)notes[k]=v;else delete notes[k];clearTimeout(nT);$("nSt").textContent="";nT=setTimeout(()=>{try{localStorage.setItem("ramadan-notes",JSON.stringify(notes))}catch(e){}save(k);$("nSt").textContent="اتحفظت ✓"},600)});
+const FARD=["a3","b2","c1","d1","e1"];
+function dayOK(k){const dd=data[k]||[];if(!FARD.every(f=>dd.includes(f)))return false;const wd=fromKey(k).getDay(),m=maxOf(wd,k);return m>0&&scoreOf(k)/m>=0.5}
+function streak(){let n=0;const d=today();if(!dayOK(key(d)))d.setDate(d.getDate()-1);while(dayOK(key(d))&&n<3650){n++;d.setDate(d.getDate()-1)}return n}
+function weekSum(){const t=today(),st={};let days=0;
+  for(let i=0;i<7;i++){const d=new Date(t);d.setDate(t.getDate()-i);const k=key(d);if(!hasAny(k))continue;days++;
+    tasksOf(d.getDay(),k).forEach(([,l])=>l.forEach(x=>{const o=st[x[0]]||(st[x[0]]={n:x[3]=="q"?qName(x[0]):x[0]=="g1"?"حفظ نصف صفحة":x[1],a:0,d:0});o.a++;if(frac(k,x[0])==1)o.d++}))}
+  if(days<2)return'<h2>آخر ٧ أيام</h2><p class="qs">سجّلي يومين على الأقل عشان يظهر ملخص الأسبوع.</p>';
+  const L=Object.values(st).filter(o=>o.a>=2);if(!L.length)return"";
+  L.sort((x,y)=>y.d/y.a-x.d/x.a||y.a-x.a);const best=L[0];const worst=L.slice().sort((x,y)=>x.d/x.a-y.d/y.a||y.a-x.a)[0];
+  let h='<h2>آخر ٧ أيام</h2><p>أكتر حاجة محافظة عليها: <b>'+esc(best.n)+'</b> ('+ar(best.d)+' من '+ar(best.a)+')</p>';
+  if(worst!==best&&worst.d<worst.a)h+='<p>أكتر حاجة بتفوتك: <b>'+esc(worst.n)+'</b> ('+ar(worst.d)+' من '+ar(worst.a)+') · ركّزي عليها الأسبوع ده</p>';
+  return h}
+const BKEYS=["ramadan-prep-v1","ramadan-prep-c1","ramadan-prep-p1","ramadan-khatma","ramadan-hifz","ramadan-mine","ramadan-city","ramadan-notes","ramadan-sabha","ramadan-qfs","ramadan-zlist"];
+$("bkSave").onclick=()=>{try{const o={app:"shed-heilak",v:1,at:new Date().toISOString(),data:{}};BKEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!=null)o.data[k]=v});
+  const blob=new Blob([JSON.stringify(o)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="نسخة-شد-حيلك-"+key(today())+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  $("bkSt").textContent="اتحفظت النسخة في التنزيلات ✓"}catch(e){$("bkSt").textContent="معرفتش أحفظ النسخة على الموبايل ده"}};
+$("bkFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.app!=="shed-heilak"||!o.data)throw 0;Object.keys(o.data).forEach(k=>{if(BKEYS.indexOf(k)>-1&&typeof o.data[k]==="string")localStorage.setItem(k,o.data[k])});
+    $("bkSt").textContent="رجعت النسخة ✓ بنحدّث الصفحة…";setTimeout(()=>location.reload(),800)}catch(x){$("bkSt").textContent="الملف ده مش نسخة من التطبيق"}};r.readAsText(f);e.target.value=""});
+const PSEC={"الفجر":"f","الظهر":"z","العصر":"a","المغرب":"m","العشاء":"i"};
+function renderDay(){pT=null;$("pBox").innerHTML=pCard();
   const k=key(cur),wd=cur.getDay(),done=new Set(data[k]||[]),isT=k==key(today());
   $("dName").textContent=isT?"النهارده، "+DAYS[wd]:DAYS[wd];
-  $("dDate").textContent=fmtD.format(cur)+" · "+fmtH.format(cur);
+  {const h=fmtH.format(cur);$("dDate").textContent=fmtD.format(cur)+(h?" · "+h:"")}
   $("next").disabled=isT;
-  $("tasks").innerHTML=tasksOf(wd).map(([n,l])=>{const got=l.filter(t=>frac(k,t[0])==1).length;
-    return `<div class="sec"><h2>${n}<span>${ar(got)} من ${ar(l.length)}</span></h2><div class="list">${l.map(t=>`<div class="row">${(f=>`<button class="t" data-id="${t[0]}" aria-pressed="${f==1?"true":f>0?"mixed":"false"}"><span class="box"${f>0&&f<1?` style="background:linear-gradient(to top,var(--gold) ${Math.round(f*100)}%,transparent 0)"`:""}><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm">${t[3]=="q"?qName(t[0]):t[1]}</span>${f>0&&f<1?`<span class="pr">${ar(Math.round(f*100))}%</span>`:""}</button>`)(frac(k,t[0]))}${TZ[t[0]]?`<button class="rd" data-z="${t[0]}">الأذكار</button>`:SBT[t[0]]!=null?`<button class="rd" data-s="${SBT[t[0]]}">السبحة</button>`:t[3]=="q"?`<button class="rd" data-r="${t[0]}">اقرئي</button>`:""}</div>`).join("")}</div></div>`}).join("");
-  updScore();qFoot();
+  $("tasks").innerHTML=tasksOf(wd,k).map(([n,l])=>{const got=l.filter(t=>frac(k,t[0])==1).length;
+    return `<div class="sec"><h2><i class="hn">${n}${pT&&PSEC[n]?'<small class="pt"> · '+hm(pT[PSEC[n]])+'</small>':""}</i><span>${ar(got)} من ${ar(l.length)}</span></h2><div class="list">${l.map(t=>`<div class="row">${(f=>`<button class="t" data-id="${t[0]}" aria-pressed="${f==1?"true":f>0?"mixed":"false"}"><span class="box"${f>0&&f<1?` style="background:linear-gradient(to top,var(--gold) ${Math.round(f*100)}%,transparent 0)"`:""}><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm">${t[3]=="q"?qName(t[0]):t[0]=="g1"?esc(hName()):esc(t[1])}</span>${f>0&&f<1?`<span class="pr">${ar(Math.round(f*100))}%</span>`:""}</button>`)(frac(k,t[0]))}${TZ[t[0]]?`<button class="rd" data-z="${t[0]}">الأذكار</button>`:SBT[t[0]]!=null?`<button class="rd" data-s="${SBT[t[0]]}">السبحة</button>`:t[3]=="q"?`<button class="rd" data-r="${t[0]}">اقرئي</button>`:t[0]=="g1"?`<button class="rd" data-h="1">احفظي</button>`:t[3]=="mine"?`<button class="rd rdel" data-del="${t[0]}" aria-label="امسحي المهمة">×</button>`:""}</div>`).join("")}</div></div>`}).join("");
+  updScore();qFoot();pNextTxt();
+  if(document.activeElement!==$("nIn"))$("nIn").value=notes[key(cur)]||"";$("nSt").textContent="";
 }
-function updScore(){const k=key(cur),s=scoreOf(k),m=maxOf(cur.getDay()),p=m?Math.round(s/m*100):0;
-  $("pct").textContent=ar(p)+"%";$("arc").style.strokeDashoffset=276.5*(1-p/100);$("dScore").textContent=ar(s)+" من "+ar(m)+" نقطة";}
+function updScore(){const k=key(cur),s=scoreOf(k),m=maxOf(cur.getDay(),k),p=m?Math.round(s/m*100):0;
+  $("pct").textContent=ar(p)+"%";$("arc").style.strokeDashoffset=276.5*(1-p/100);$("dScore").textContent=ar(s)+" من "+ar(m)+" نقطة";
+  const st=streak();$("dStreak").textContent=st>0?"🔥 "+ar(st)+(st==1?" يوم":st==2?" يومين":st<=10?" أيام":" يوم")+" ورا بعض":"صلّي الخمس فروض وكمّلي ٥٠٪ عشان تبدأي سلسلة 🔥"}
 
 function color(p){return p==null?"":p>=80?"background:#5b2a86;color:#fff;border-color:#5b2a86":p>=50?"background:#c08ae0;color:#2a1036;border-color:#c08ae0":"background:#f6d3e3;color:#4a1a30;border-color:#f6d3e3"}
 function renderMon(){
@@ -363,12 +549,13 @@ function renderMon(){
   $("mNext").disabled=y==t.getFullYear()&&m==t.getMonth();
   let h=["ح","ن","ث","ر","خ","ج","س"].map(x=>`<div class="h">${x}</div>`).join("")+"<div></div>".repeat(first),sum=0,cnt=0,best=null;
   for(let d=1;d<=n;d++){const dt=new Date(y,m,d),k=key(dt),fut=dt>t,has=hasAny(k);
-    const p=has?Math.round(scoreOf(k)/maxOf(dt.getDay())*100):null;
+    const p=has?Math.round(scoreOf(k)/maxOf(dt.getDay(),k)*100):null;
     if(has){sum+=p;cnt++;if(best==null||p>best[0])best=[p,d]}
     h+=`<button data-k="${k}" ${fut?"disabled":""} class="${k==key(t)?"today":""}" style="${color(p)}"><i>${ar(d)}</i>${p!=null?`<small>${ar(p)}%</small>`:""}</button>`}
   $("cal").innerHTML=h;
   $("mAvg").textContent=cnt?ar(Math.round(sum/cnt))+"%":"—";$("mDays").textContent=ar(cnt);
   $("mBest").textContent=best?ar(best[1]):"—";
+  $("wk").innerHTML=weekSum();$("wk").hidden=!$("wk").innerHTML;$("bk").hidden=!!window.claude;
 }
 function show(v){for(const[n,id]of[["day","Day"],["mon","Mon"],["sab","Sab"]]){$("v"+id).hidden=v!=n;$("t"+id).setAttribute("aria-selected",v==n)}
   v=="day"?renderDay():v=="mon"?renderMon():renderSab()}
@@ -378,10 +565,11 @@ let pend={},busy={},lastEdit={};
 function save(k){lastEdit[k]=Date.now();try{localStorage.setItem(LS,JSON.stringify(data));localStorage.setItem(LS2,JSON.stringify(cnt));localStorage.setItem("ramadan-prep-p1",JSON.stringify(prog))}catch(e){}sync(k)}
 function sync(){}
 
-function setTick(id,on){const k=key(cur),s=new Set(data[k]||[]);on?s.add(id):s.delete(id);data[k]=[...s];
+function setTick(id,on){const k=key(cur),s=new Set(data[k]||[]),had=s.has(id);on?s.add(id):s.delete(id);data[k]=[...s];
+  if(had!==on&&qOn()&&qPlan.b>0&&QI.indexOf(id)>-1&&k<qPlan.s){qPlan.x=Math.max(0,(qPlan.x||0)+(on?1:-1)*QPG[qPlan.m][QI.indexOf(id)]);qSave()}
   if(!on&&prog[k]){prog[k]=Object.assign({},prog[k]);delete prog[k][id]}
   renderDay();const b=$("tasks").querySelector(`.t[data-id="${id}"]`);if(b)b.focus({preventScroll:true});save(k)}
-$("tasks").addEventListener("click",e=>{const r=e.target.closest(".rd");if(r){if(r.dataset.r){rOpen(r.dataset.r);return}if(r.dataset.s){zi=+r.dataset.s;goal=100;keepSab();show("sab");scrollTo(0,0)}else openZ(r.dataset.z);return}
+$("tasks").addEventListener("click",e=>{const r=e.target.closest(".rd");if(r){if(r.dataset.r){rOpen(r.dataset.r);return}if(r.dataset.h){hOpen();return}if(r.dataset.del){if(r.dataset.sure){myTasks=myTasks.filter(x=>x.id!==r.dataset.del);mineSave();renderDay()}else{r.dataset.sure="1";r.textContent="امسحي؟";setTimeout(()=>{if(r.isConnected){delete r.dataset.sure;r.textContent="×"}},3000)}return}if(r.dataset.s){zi=+r.dataset.s;goal=100;keepSab();show("sab");scrollTo(0,0)}else openZ(r.dataset.z);return}
   const b=e.target.closest(".t");if(!b)return;setTick(b.dataset.id,b.getAttribute("aria-pressed")!="true")});
 
 // ===== شاشة الأذكار =====
@@ -405,14 +593,17 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("ov").hidden)clos
 $("shOk").onclick=()=>{const s=new Set(data[zK]||[]);s.add(zTask);data[zK]=[...s];save(zK);closeZ()};
 
 // ===== السبحة =====
-let zi=4,goal=100;try{const g=JSON.parse(localStorage.getItem("ramadan-sabha")||"{}");zi=Number.isInteger(g.i)?g.i:4;goal=g.g||100}catch(e){}
+let zi=4,goal=100;try{const g=JSON.parse(localStorage.getItem("ramadan-sabha")||"{}");zi=(g.i!==undefined&&g.i!==null&&(typeof g.i==="number"||zCus[g.i]))?g.i:zOrd[0];goal=g.g||100}catch(e){}
 const GOALS=[33,100,1000];
 function renderSab(){const k=key(today()),c=cnt[k]||{},n=c[zi]||0;
   $("goals").innerHTML=GOALS.map(g=>`<button data-g="${g}" aria-pressed="${g==goal}">${ar(g)}</button>`).join(" ");
-  $("zText").textContent=SB[zi];updBead();
+  if(typeof zi!=="number"&&!zCus[zi])zi=zOrd[0];$("zText").textContent=zTxt(zi);updBead();
   renderTot()}
 function renderTot(){const c=cnt[key(today())]||{};
-  $("zTot").innerHTML=ORD.map(i=>`<button class="zr" data-i="${i}" aria-pressed="${i==zi}"><span>${SB[i]}</span><b>${c[i]?ar(c[i]):"—"}</b></button>`).join("")}
+  $("zEd").textContent=zEdit?"خلصت ✓":"عدّلي الأذكار";
+  if(!zEdit){$("zTot").innerHTML=zOrd.map(i=>`<button class="zr" data-i="${i}" aria-pressed="${i===zi}"><span>${esc(zTxt(i))}</span><b>${c[i]?ar(c[i]):"—"}</b></button>`).join("")||'<p class="qs" style="padding:12px">مفيش أذكار. دوسي "عدّلي الأذكار" وضيفي.</p>';$("zAdd").innerHTML="";return}
+  $("zTot").innerHTML=zOrd.map((i,ix)=>`<div class="zer"><span>${esc(zTxt(i))}</span><button class="zmv" data-up="${ix}" aria-label="لفوق" ${ix===0?"disabled":""}>▲</button><button class="zmv" data-dn="${ix}" aria-label="لتحت" ${ix===zOrd.length-1?"disabled":""}>▼</button><button class="zmv zx" data-x="${i}" aria-label="امسحي">×</button></div>`).join("");
+  $("zAdd").innerHTML='<form id="zF" class="zf"><input id="zIn" maxlength="80" placeholder="اكتبي ذكر جديد" aria-label="ذكر جديد"><button type="submit">ضيفي</button></form>'+(SB.some((x,i)=>zOrd.indexOf(i)<0)?'<button class="qlink" id="zRst">رجّعي الأذكار اللي اتمسحت</button>':'')}
 const ZR=30,ZC=578.05;
 function zVis(d){if(d>=2*ZR)return 1;const ov=2*ZR*ZR*Math.acos(d/(2*ZR))-(d/2)*Math.sqrt(4*ZR*ZR-d*d);return 1-ov/(Math.PI*ZR*ZR)}
 function zDist(f){if(f<=0)return 0;if(f>=1)return 2*ZR+1;let lo=0,hi=2*ZR;for(let i=0;i<40;i++){const m=(lo+hi)/2;zVis(m)<f?lo=m:hi=m}return hi}
@@ -433,14 +624,24 @@ function updBead(anim){const c=cnt[key(today())]||{},n=c[zi]||0,inGoal=n%goal==0
   if(anim){const m=$("zMoon");m.classList.add("pop");clearTimeout(zPopT);zPopT=setTimeout(()=>m.classList.remove("pop"),140)}
   const m=zMsgFor(inGoal,goal),el=$("zMsg");if(m!==zLast){el.textContent=m;if(zLast&&anim){el.style.transform="scale(1.08)";setTimeout(()=>el.style.transform="",200)}zLast=m}}
 function keepSab(){try{localStorage.setItem("ramadan-sabha",JSON.stringify({i:zi,g:goal}))}catch(e){}}
-function zCount(){const k=key(today());cnt[k]=Object.assign({},cnt[k]);cnt[k][zi]=(cnt[k][zi]||0)+1;
+function zCount(){if(zLock)return;const k=key(today());cnt[k]=Object.assign({},cnt[k]);cnt[k][zi]=(cnt[k][zi]||0)+1;
   const n=cnt[k][zi];try{navigator.vibrate&&navigator.vibrate(n%goal==0?[60,40,60]:10)}catch(e){}
-  updBead(true);renderTot();save(k)}
+  updBead(true);renderTot();save(k);
+  if(n%goal==0){const from=zi,ix=zOrd.indexOf(zi);if(!zEdit&&ix>-1&&ix<zOrd.length-1){clearTimeout(zNextT);zLock=true;zNextT=setTimeout(()=>{zLock=false;if(zi!==from||$("vSab").hidden)return;zi=zOrd[ix+1];keepSab();renderSab()},1100)}}}
+let zNextT=0,zLock=false;
 {const B=$("bead");let usedPointer=false;
  B.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;usedPointer=true;e.preventDefault();zCount()});
  B.addEventListener("click",e=>{if(usedPointer){usedPointer=false;return}zCount()});
  B.addEventListener("contextmenu",e=>e.preventDefault());}
-$("zTot").addEventListener("click",e=>{const b=e.target.closest(".zr");if(!b)return;zi=+b.dataset.i;keepSab();renderSab();scrollTo({top:0,behavior:"smooth"})});
+$("zTot").addEventListener("click",e=>{const m=e.target.closest(".zmv");if(m){
+    if(m.dataset.up){const i=+m.dataset.up;[zOrd[i-1],zOrd[i]]=[zOrd[i],zOrd[i-1]];zSaveList();renderTot();return}
+    if(m.dataset.dn){const i=+m.dataset.dn;[zOrd[i+1],zOrd[i]]=[zOrd[i],zOrd[i+1]];zSaveList();renderTot();return}
+    if(m.dataset.x){if(!m.dataset.sure){m.dataset.sure="1";m.textContent="امسحي؟";m.classList.add("zsure");setTimeout(()=>{if(m.isConnected){delete m.dataset.sure;m.textContent="×";m.classList.remove("zsure")}},3000);return}
+      const id=zId(m.dataset.x);zOrd=zOrd.filter(x=>x!==id);if(typeof id!=="number")delete zCus[id];if(zi===id)zi=zOrd[0];zSaveList();keepSab();renderSab();return}}
+  const b=e.target.closest(".zr");if(!b)return;clearTimeout(zNextT);zLock=false;zi=zId(b.dataset.i);keepSab();renderSab();scrollTo({top:0,behavior:"smooth"})});
+$("zEd").onclick=()=>{zEdit=!zEdit;renderTot()};
+$("zAdd").addEventListener("submit",e=>{e.preventDefault();const v=$("zIn").value.trim().slice(0,80);if(!v)return;const id="c"+Date.now().toString(36);zCus[id]=v;zOrd.push(id);zSaveList();renderTot();$("zIn").focus()});
+$("zAdd").addEventListener("click",e=>{if(e.target.closest("#zRst")){SB.forEach((x,i)=>{if(zOrd.indexOf(i)<0)zOrd.push(i)});zSaveList();renderTot()}});
 $("goals").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;goal=+b.dataset.g;keepSab();renderSab()});
 $("zReset").onclick=()=>{const k=key(today());if(!(cnt[k]||{})[zi])return;cnt[k]=Object.assign({},cnt[k]);cnt[k][zi]=0;renderSab();save(k)};
 $("tSab").onclick=()=>show("sab");
@@ -455,7 +656,6 @@ $("cal").addEventListener("click",e=>{const b=e.target.closest("button[data-k]")
 
 renderDay();
 setTimeout(()=>{if(!qPlan&&$("qov").hidden&&$("ov").hidden)qShow()},1500);
-$("st").textContent="العلامات بتتحفظ على الجهاز ده، وبتشتغل من غير نت";
 
 }
 </script>
